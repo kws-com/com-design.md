@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* CoM design system, stejný jazyk jako Planner závazků: černá, červená jen pro interaktivní prvky, Geist Mono pro ovládání, Geist pro text. */
-:root{--black-d:#000;--black:#121212;--black-l:#1f1f1f;--grey-d:#424242;--grey:#808080;--grey-l:#EBE7E0;--white:#FFF;--red:#CF1717;--red-d:#910808;--red-d40:rgba(145,8,8,.4);--yellow:#E5C41A;--orange:#FF5500;--green:#1AE51A;--space-2:1rem;--space-4:clamp(1.5rem,2vw,2rem);--font:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--fb:"Geist",-apple-system,BlinkMacSystemFont,sans-serif;--ease:all .15s ease-in-out;color-scheme:dark}
+:root{--black-d:#000;--black:#121212;--black-l:#1f1f1f;--grey-d:#424242;--grey:#808080;--grey-l:#EBE7E0;--white:#FFF;--red:#DF1717;--red-d:#910606;--red-d40:rgba(145,6,6,.4);--space-2:1rem;--space-4:clamp(1.5rem,2vw,2rem);--font:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--fb:"Geist",-apple-system,BlinkMacSystemFont,sans-serif;--ease:all .15s ease-in-out;color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;border-radius:0}
 [hidden]{display:none!important}
@@ -34,19 +34,14 @@ button{text-transform:uppercase}
 .bar svg{width:auto;height:20px;display:block}
 .ver{text-transform:none;justify-self:end;color:var(--grey);font-size:14px;white-space:nowrap}
 .mid{color:var(--grey);justify-self:center;white-space:nowrap}
-.rt{justify-self:end;font-size:14px;color:var(--white);background:var(--grey-d);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rt{justify-self:end;font-size:14px;color:var(--grey);background:transparent;border:1px solid var(--grey);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rt:empty{display:none}
-.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-self:start}
-.tab{border:0;background:transparent;color:var(--grey-l);font-size:14px;letter-spacing:.04em;padding:2px 6px;position:relative;cursor:pointer;transition:var(--ease)}
-.tab+.tab::before{content:"|";position:absolute;left:-10px;top:50%;transform:translateY(-50%);color:var(--grey-d);pointer-events:none}
-.tab:hover{color:var(--red)}
-.tab[aria-selected=true],.tab[aria-selected=true]:hover{background:var(--red);color:var(--black-d)}
 /* tlačítka: akce = červený obrys, hover červená výplň */
-.btn{background:var(--red);color:var(--black-d);border:1px solid var(--red);border-radius:0;padding:6px 16px;font-size:16px;font-weight:600;letter-spacing:.04em;line-height:1.4;cursor:pointer;transition:var(--ease)}
+.btn{background:var(--red);color:var(--black-d);border:1px solid var(--red);border-radius:0;padding:8px 16px;font-size:16px;font-weight:600;letter-spacing:.04em;line-height:1.4;cursor:pointer;transition:var(--ease)}
 .btn:hover{background:rgba(207,23,23,.4);color:var(--red);border-color:var(--red)}
-.btn:disabled,.btn:disabled:hover{background:transparent;color:var(--grey-d);border-color:var(--black-l);cursor:not-allowed}
-.btn.sm{padding:0 10px}
-.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn:disabled,.btn:disabled:hover{background:var(--black-l);color:var(--grey);border-color:var(--black-l);cursor:not-allowed}
+.btn.sm{padding:0 8px}
+.btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .tb{display:flex;gap:0;flex-wrap:wrap;align-items:center}
 .tool{min-width:34px;height:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--black-l);border-radius:0;color:var(--grey-l);font:400 14px/1 var(--font);cursor:pointer;transition:var(--ease)}
 .tool:hover{color:var(--red);border-color:var(--red)}
@@ -54,25 +49,26 @@ button{text-transform:uppercase}
 .lk{display:flex;gap:8px;align-items:center}
 .lk input{flex:1}
 /* layout */
-main{flex:1 0 auto;padding:12px 66px;display:grid;grid-template-columns:minmax(0,900px) 682px;justify-content:center;gap:var(--space-4);align-items:start}
-.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+main{flex:1 0 auto;padding:16px 66px;display:grid;grid-template-columns:minmax(0,900px) 682px;justify-content:center;gap:var(--space-4);align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .box{display:flex;flex-direction:column;min-width:0}
 .bh,.box>summary{width:fit-content;max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-2) var(--space-4);border:1px solid var(--black-l);border-bottom:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem);color:var(--white);font-size:16px;letter-spacing:.04em;list-style:none}
 .box>summary{cursor:pointer;transition:var(--ease)}
 .box>summary:hover{color:var(--red)}
 .box>summary::-webkit-details-marker{display:none}
 .box:not([open])>summary{border-bottom:1px solid var(--black-l)}
-#gd>summary{width:100%;display:list-item;list-style:inside disclosure-closed}
-#gd[open]>summary{list-style-type:disclosure-open}
-#gd .bb{padding:10px 32px}
+#gd>summary{width:100%;justify-content:flex-start;gap:var(--space-2)}
+#gd>summary::before{content:"↓";color:var(--red);font-size:16px;line-height:1}
+#gd[open]>summary::before{content:"↑"}
+#gd .bb{padding:8px 32px}
 #gd>summary::marker{color:var(--red);font-size:14px}
 .bb{border:1px solid var(--black-l);background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem);padding:var(--space-4);display:flex;flex-direction:column;gap:16px}
-.row{display:flex;flex-direction:column;gap:3px}
+.row{display:flex;flex-direction:column;gap:8px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 #obs .bb{gap:48px}
 .bh .hint{font:400 14px/1.4 var(--font);text-transform:uppercase;letter-spacing:.04em}
 .row.ex{gap:0}
-.row.ex .lb{margin-bottom:6px}
+.row.ex .lb{margin-bottom:8px}
 .row.ex .ed{margin-top:-1px}
 .row.ex .lk{margin-top:8px}
 .tool svg{width:16px;height:16px;fill:currentColor;display:block}
@@ -80,14 +76,14 @@ main{flex:1 0 auto;padding:12px 66px;display:grid;grid-template-columns:minmax(0
 .row.ex .tb .tool:hover,.row.ex .tb .tool[aria-pressed=true]{position:relative;z-index:1}
 .rq{color:var(--red)}
 .lb{font-size:14px;letter-spacing:.04em;color:var(--grey)}
-input,textarea{border:0;border-bottom:1px solid var(--grey-d);padding:4px 0;width:100%;text-transform:none;color:var(--white);transition:var(--ease)}
+input,textarea{border:0;border-bottom:1px solid var(--grey-d);padding:8px 0;width:100%;text-transform:none;color:var(--white);transition:var(--ease)}
 input::placeholder,textarea::placeholder{color:var(--grey-d);-webkit-text-fill-color:var(--grey-d);opacity:1}
 input:hover,textarea:hover{border-color:var(--red-d)}
 input:focus,textarea:focus{outline:0;border-color:var(--red)}
 input:disabled{color:var(--grey-d);border-color:var(--grey-d)}
-input[aria-invalid=true]{border-color:var(--orange)}
+input[aria-invalid=true]{border-color:var(--red)}
 .err:empty{display:none}
-.err{color:var(--orange);font-size:14px;text-transform:none}
+.err{color:var(--red);font-size:14px;text-transform:none}
 .hint{font:300 16px/1.4 var(--fb);color:var(--grey);text-transform:none;letter-spacing:0}
 .ed{min-height:84px;max-height:320px;overflow:auto;border:1px solid var(--black-l);padding:8px;color:var(--white);font:400 16px/1.5 var(--fb);letter-spacing:0;text-transform:none;white-space:pre-wrap;overflow-wrap:anywhere;transition:var(--ease)}
 .ed:hover{border-color:var(--red-d)}
@@ -98,15 +94,18 @@ a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .paper{padding:0}
 #variants .bb{padding:16px}
 .sig{display:block;width:648px;max-width:none;background:#fff}
-.steps{margin:0;padding:0 0 0 2.5ch;display:flex;flex-direction:column;gap:3px;list-style:decimal outside;font:400 16px/1.4 var(--fb);text-transform:none;letter-spacing:0;color:var(--grey-l)}
+.steps{margin:0;padding:0 0 0 2.5ch;display:flex;flex-direction:column;gap:0;list-style:decimal outside;font:400 16px/24px var(--fb);text-transform:none;letter-spacing:0;color:var(--grey-l)}
 .steps b{font-weight:700;color:var(--white)}
 .steps a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.steps a:hover{color:var(--red-d)}
+.steps a::after{content:"↗"}
+.steps a:hover{color:var(--red-d);text-decoration-line:line-through}
 #gd{transition:var(--ease)}
-#gd:hover>summary,#gd:hover>.bb{border-color:var(--red)}
+#gd>summary:hover{border-color:var(--red)}
+#gd>.bb{transition:border-color .15s ease-in-out}
+#gd>summary:hover+.bb{border-top-color:var(--red)}
 a.btn{display:inline-block;text-decoration:none;align-self:flex-start}
 .steps li::marker{color:var(--grey);font-family:var(--font);font-size:14px}
-details summary{cursor:pointer;color:var(--grey);font-size:14px;letter-spacing:.04em;padding:4px 0;transition:var(--ease)}
+details summary{cursor:pointer;color:var(--grey);font-size:14px;letter-spacing:.04em;padding:8px 0;transition:var(--ease)}
 details summary:hover{color:var(--red)}
 @media (max-width:1300px){main{grid-template-columns:minmax(0,1fr)}.tc{grid-template-columns:1fr}.mid,.rt,.ver{display:none}}
 </style>
@@ -378,16 +377,16 @@ async function copyRich(v){
     await navigator.clipboard.write([new ClipboardItem({
       'text/html':new Blob(['<meta charset="utf-8">'+html],{type:'text/html'}),
       'text/plain':new Blob([textOf(v)],{type:'text/plain'})})]);
-    status('ZKOPÍROVÁNO · '+lab);return;
+    status('ZKOPÍROVÁNO: '+lab);return;
   }catch(e){}
-  if(selCopy(v)){status('ZKOPÍROVÁNO · '+lab);return}
+  if(selCopy(v)){status('ZKOPÍROVÁNO: '+lab);return}
   status('KOPÍROVÁNÍ SELHALO · OZNAČ PODPIS MYŠÍ A STISKNI CTRL+C');
 }
 
 /* ---------- návody ---------- */
 const GUIDE=[
  'Klikni na **Zkopírovat podpis** u **První e-mail**.',
- 'Kliknutím [sem↗](https://mail.google.com/a/courtofmoravia.com/#settings/general) se dostaneš do nastavení, scrollni do sekce **Podpis**.',
+ 'Kliknutím [sem](https://mail.google.com/a/courtofmoravia.com/#settings/general) se dostaneš do nastavení, scrollni do sekce **Podpis**.',
  'Klikni na **Vytvořit nový**.',
  'Pojmenuj ho např. „CoM první e-mail“.',
  'Klikni do pole podpisu a vlož.',
