@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-mail podpis CoM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* CoM design system, stejný jazyk jako Planner závazků: černá, červená jen pro interaktivní prvky, Geist Mono pro ovládání, Geist pro text. */
+:root{--black-d:#000;--black:#121212;--black-l:#1f1f1f;--grey-d:#424242;--grey:#808080;--grey-l:#EBE7E0;--white:#FFF;--red:#CF1717;--red-d:#910808;--red-d40:rgba(145,8,8,.4);--yellow:#E5C41A;--orange:#FF5500;--green:#1AE51A;--space-2:1rem;--space-4:clamp(1.5rem,2vw,2rem);--font:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--fb:"Geist",-apple-system,BlinkMacSystemFont,sans-serif;--ease:all .15s ease-in-out;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;border-radius:0}
+[hidden]{display:none!important}
+html{background:var(--black-d)}
+html,body{margin:0;color:var(--grey-l);font:16px/1.5 var(--font);letter-spacing:.02em;text-transform:uppercase}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--black-d)}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:var(--grey-l);background:transparent}
+button{text-transform:uppercase}
+:focus-visible{outline:1px solid var(--red);outline-offset:2px}
+/* topbar */
+.top{display:grid;grid-template-columns:66px minmax(0,1fr) 66px;align-items:stretch;min-height:66px;position:sticky;top:0;z-index:40;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem)}
+.cs{position:relative;display:flex;align-items:center;justify-content:center;color:var(--grey-d);pointer-events:none;user-select:none}
+.cs svg{width:30px;height:30px;display:block}
+.cs::after{content:"";position:absolute;top:14px;bottom:14px;width:1px;background:var(--black-l)}
+.cs::before{content:"";position:absolute;bottom:0;left:14px;right:14px;height:1px;background:var(--black-l)}
+.cs.l::after{right:0}.cs.r::after{left:0}
+.tc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--black-l);min-width:0}
+.bot{top:auto;bottom:0}
+.bot .cs::before{bottom:auto;top:0}
+.bot .tc{border-bottom:0;border-top:1px solid var(--black-l)}
+.bar{justify-self:center;width:460px;max-width:100%;height:37px;color:var(--grey-d);display:flex}
+.bar svg{width:100%;height:100%;display:block}
+.ver{text-transform:none;justify-self:end;color:var(--grey);font-size:14px;white-space:nowrap}
+.mid{color:var(--grey);justify-self:center;white-space:nowrap}
+.rt{justify-self:end;font-size:14px;color:var(--white);background:var(--grey-d);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rt:empty{display:none}
+.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-self:start}
+.tab{border:0;background:transparent;color:var(--grey-l);font-size:14px;letter-spacing:.04em;padding:2px 6px;position:relative;cursor:pointer;transition:var(--ease)}
+.tab+.tab::before{content:"|";position:absolute;left:-10px;top:50%;transform:translateY(-50%);color:var(--grey-d);pointer-events:none}
+.tab:hover{color:var(--red)}
+.tab[aria-selected=true],.tab[aria-selected=true]:hover{background:var(--red);color:var(--black-d)}
+/* tlačítka: akce = červený obrys, hover červená výplň */
+.btn{background:var(--red);color:var(--black-d);border:1px solid var(--red);border-radius:0;padding:6px 16px;font-size:16px;font-weight:600;letter-spacing:.04em;line-height:1.4;cursor:pointer;transition:var(--ease)}
+.btn:hover{background:rgba(207,23,23,.4);color:var(--red);border-color:var(--red)}
+.btn:disabled,.btn:disabled:hover{background:transparent;color:var(--grey-d);border-color:var(--black-l);cursor:not-allowed}
+.btn.sm{padding:0 10px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tb{display:flex;gap:0;flex-wrap:wrap;align-items:center}
+.tool{min-width:34px;height:30px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--black-l);border-radius:0;color:var(--grey-l);font:400 14px/1 var(--font);cursor:pointer;transition:var(--ease)}
+.tool:hover{color:var(--red);border-color:var(--red)}
+.tool[aria-pressed=true],.tool[aria-pressed=true]:hover{background:var(--red);border-color:var(--red);color:var(--black-d)}
+.lk{display:flex;gap:8px;align-items:center}
+.lk input{flex:1}
+/* layout */
+main{flex:1 0 auto;padding:12px 66px;display:grid;grid-template-columns:minmax(0,1fr) 682px;gap:var(--space-4);align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.box{display:flex;flex-direction:column;min-width:0}
+.bh,.box>summary{width:fit-content;max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-2) var(--space-4);border:1px solid var(--black-l);border-bottom:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem);color:var(--white);font-size:16px;letter-spacing:.04em;list-style:none}
+.box>summary{cursor:pointer;transition:var(--ease)}
+.box>summary:hover{color:var(--red)}
+.box>summary::-webkit-details-marker{display:none}
+.box:not([open])>summary{border-bottom:1px solid var(--black-l)}
+#gd>summary{width:100%;display:list-item;list-style:inside disclosure-closed}
+#gd[open]>summary{list-style-type:disclosure-open}
+#gd .bb{padding:16px 32px}
+#gd>summary::marker{color:var(--red);font-size:14px}
+.bb{border:1px solid var(--black-l);background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem);padding:var(--space-4);display:flex;flex-direction:column;gap:16px}
+.row{display:flex;flex-direction:column;gap:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bh .hint{font:400 14px/1.4 var(--font);text-transform:uppercase;letter-spacing:.04em}
+.row.ex{gap:0}
+.row.ex .lb{margin-bottom:6px}
+.row.ex .ed{margin-top:-1px}
+.row.ex .lk{margin-top:8px}
+.tool svg{width:16px;height:16px;fill:currentColor;display:block}
+.row.ex .tb .tool+.tool{margin-left:-1px}
+.row.ex .tb .tool:hover,.row.ex .tb .tool[aria-pressed=true]{position:relative;z-index:1}
+.rq{color:var(--red)}
+.lb{font-size:14px;letter-spacing:.04em;color:var(--grey)}
+input,textarea{border:0;border-bottom:1px solid var(--grey-d);padding:4px 0;width:100%;text-transform:none;color:var(--white);transition:var(--ease)}
+input::placeholder,textarea::placeholder{color:var(--grey-d);-webkit-text-fill-color:var(--grey-d);opacity:1}
+input:hover,textarea:hover{border-color:var(--red-d)}
+input:focus,textarea:focus{outline:0;border-color:var(--red)}
+input:disabled{color:var(--grey-d);border-color:var(--grey-d)}
+input[aria-invalid=true]{border-color:var(--orange)}
+.err:empty{display:none}
+.err{color:var(--orange);font-size:14px;text-transform:none}
+.hint{font:300 16px/1.4 var(--fb);color:var(--grey);text-transform:none;letter-spacing:0}
+.ed{min-height:84px;max-height:320px;overflow:auto;border:1px solid var(--black-l);padding:8px;color:var(--white);font:400 16px/1.5 var(--fb);letter-spacing:0;text-transform:none;white-space:pre-wrap;overflow-wrap:anywhere;transition:var(--ease)}
+.ed:hover{border-color:var(--red-d)}
+.ed:focus{border-color:var(--red);outline:0}
+a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.ed a::after{content:" ↗"}
+.paper{background:#fff;overflow:auto;border:1px solid var(--black-l)}
+.paper{padding:0}
+#variants .bb{padding:16px}
+.sig{display:block;width:648px;max-width:none;background:#fff}
+.steps{margin:0;padding:0 0 0 2.5ch;display:flex;flex-direction:column;gap:3px;list-style:decimal outside;font:400 16px/1.4 var(--fb);text-transform:none;letter-spacing:0;color:var(--grey-l)}
+.steps b{font-weight:700;color:var(--white)}
+.steps li::marker{color:var(--grey);font-family:var(--font);font-size:14px}
+details summary{cursor:pointer;color:var(--grey);font-size:14px;letter-spacing:.04em;padding:4px 0;transition:var(--ease)}
+details summary:hover{color:var(--red)}
+@media (max-width:1300px){main{grid-template-columns:minmax(0,1fr)}.tc{grid-template-columns:1fr}.mid,.rt,.ver{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="cs l"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet" viewBox="0 0 92 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6823 29.7967L26.8519 24.2973C26.5541 23.5707 26.4284 23.2707 26.1306 22.5442L22.6633 21.6243C22.1009 21.9576 21.7766 22.1375 21.2142 22.4708L18.2895 33.4429C17.9917 33.7429 17.7535 33.9829 17.4491 34.2895L6.55747 37.2359C6.22662 37.8025 6.04796 38.1291 5.71711 38.6957L9.46235 52.9541C9.78658 53.2674 10.0446 53.5074 10.3689 53.8207L40.2315 60C40.827 59.1201 40.8667 59.0534 41.4623 58.1735L23.7088 31.0632C23.6956 30.6099 23.6889 30.2566 23.6757 29.8034L23.6823 29.7967ZM45.2207 16.6915H46.4118L52.6914 13.0319C52.9031 12.6653 53.0752 12.3653 53.2869 11.9987V4.69281C53.0752 4.32619 52.9031 4.02622 52.6914 3.65959L46.4118 0H45.2207L38.9412 3.65959C38.7294 4.02622 38.5574 4.32619 38.3457 4.69281V11.992C38.5574 12.3586 38.7294 12.6586 38.9412 13.0252L45.2207 16.6848V16.6915ZM13.5848 30.39C13.8825 30.09 14.1273 29.8433 14.4251 29.5434L16.3043 22.4842C16.1919 22.0709 16.1058 21.7442 16 21.331L10.8718 16.1649C10.4615 16.0515 10.1373 15.9649 9.72703 15.8582L2.7196 17.7514C2.42183 18.0513 2.177 18.298 1.87923 18.5979L0 25.6571C0.112489 26.0704 0.198511 26.3971 0.304383 26.8104L5.43258 31.9764C5.84283 32.0898 6.16707 32.1764 6.57732 32.2831L13.5848 30.39ZM74.1702 34.2895C73.8725 33.9896 73.6342 33.7496 73.3299 33.4429L70.4051 22.4708C69.8427 22.1375 69.5185 21.9576 68.956 21.6243L65.4953 22.5442C65.1975 23.2707 65.0718 23.5707 64.7741 24.2973L67.9436 29.7967C67.9304 30.25 67.9238 30.6033 67.9105 31.0565L50.157 58.1669C50.7526 59.0468 50.7923 59.1134 51.3878 59.9933L81.2505 53.814C81.5747 53.5007 81.8327 53.2607 82.157 52.9474L85.9022 38.689C85.5714 38.1224 85.3927 37.7958 85.0619 37.2292L74.1702 34.2829V34.2895ZM62.3655 29.63L55.7484 18.1513C55.1132 17.9847 54.7625 17.8847 54.1273 17.718L46.4052 22.2175H45.2141L37.4921 17.718C36.8568 17.8847 36.5061 17.9847 35.8709 18.1513L29.2539 29.63C29.2671 30.0833 29.2737 30.4366 29.287 30.8899L44.8105 54.6073H46.789L62.3191 30.8899C62.3324 30.4366 62.339 30.0833 62.3522 29.63H62.3655ZM88.913 17.7447L81.9055 15.8516C81.4953 15.9649 81.171 16.0515 80.7608 16.1582L75.6326 21.3243C75.5201 21.7376 75.4341 22.0642 75.3282 22.4775L77.2074 29.5367C77.5052 29.8367 77.75 30.0767 78.0478 30.3833L85.0552 32.2764C85.4655 32.1631 85.7897 32.0764 86.2 31.9698L91.3282 26.8037C91.4407 26.3904 91.5267 26.0638 91.6326 25.6505L89.7533 18.5913C89.4556 18.2913 89.2107 18.0447 88.913 17.7447Z" fill="currentColor"/>
+</svg></div>
+  <div class="tc">
+    <div></div>
+    <div class="mid">E-MAIL SIGNATURE BUILDER</div>
+    <div class="rt" id="stat" role="status" aria-live="polite"></div>
+  </div>
+  <div class="cs r"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet" viewBox="0 0 88 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M56.2861 68.9365L65.1875 80.502L64.2246 83.6211H64.207L44.5449 90H43.3184L23.6396 83.6035L22.6758 80.4844L31.5781 68.9365L33.1553 68.166H54.709L56.2861 68.9365Z" fill="currentColor"/>
+<path d="M87.8096 36.9395V57.6523L87.4238 58.8271L74.9824 75.9648L71.7754 76.0176L62.6982 64.2412L62.3828 62.4189L69.0244 41.5312L70.2686 40.252L85.1455 35.0479L87.8096 36.9395Z" fill="currentColor"/>
+<path d="M17.541 40.2158L18.7852 41.4951L25.4268 62.3828L25.1113 64.2051V64.2227L16.0342 75.999L12.8271 75.9463L0.385742 58.8086L0 57.6338V36.9033L2.66309 35.0117L17.541 40.2158Z" fill="currentColor"/>
+<path d="M60.2451 38.2021L60.999 40.4443L55.1816 58.792L53.2715 60.1768H34.5557L32.6455 58.792L26.8281 40.4443L27.582 38.2021L42.7744 27.583H45.0703L60.2451 38.2021Z" fill="currentColor"/>
+<path d="M39.9209 1.89258L39.9385 1.91016V18.7852L39.0801 20.415L21.9248 32.4189L20.1201 32.6641L4.94434 27.3545C4.54133 26.0754 4.38342 25.567 3.98047 24.2881L16.3867 7.20215L17.3857 6.4834L37.3105 0L39.9209 1.89258Z" fill="currentColor"/>
+<path d="M70.4453 6.50098L71.4443 7.21973L83.8506 24.3047L82.8867 27.3711V27.3535L67.7295 32.6631L65.9248 32.418L48.7686 20.4141L47.9102 18.7852V1.90918L50.5391 0.0175781L70.4453 6.50098Z" fill="currentColor"/>
+</svg></div>
+</header>
+<main>
+  <section class="col" aria-label="Obsah">
+    <div class="box">
+      <div class="bh"><span>OBSAH</span></div>
+      <div class="bb">
+        <div class="g2">
+          <label class="row"><span class="lb">TITULY PŘED</span><input id="f-pre" type="text" placeholder="Ing." autocomplete="off"></label>
+          <label class="row"><span class="lb">TITULY ZA</span><input id="f-post" type="text" placeholder="MBA" autocomplete="off"></label>
+        </div>
+        <div class="g2">
+        <div class="row"><label class="lb" for="f-name">JMÉNO A PŘÍJMENÍ <span class="rq">*</span></label><input id="f-name" type="text" placeholder="Jana Nováková" autocomplete="off"><span class="err" id="e-name"></span></div>
+        <div class="row"><label class="lb" for="f-role">PRACOVNÍ POZICE <span class="rq">*</span></label><input id="f-role" type="text" placeholder="Senior konzultant" autocomplete="off"><span class="err" id="e-role"></span></div>
+        </div>
+        <div class="g2">
+        <div class="row"><label class="lb" for="f-phone">TELEFON <span class="rq">*</span></label><input id="f-phone" type="text" inputmode="tel" placeholder="+420 733 123 456" autocomplete="off"><span class="err" id="e-phone"></span></div>
+        <div class="row"><label class="lb" for="f-email">E-MAIL <span class="rq">*</span></label><input id="f-email" type="text" inputmode="email" placeholder="jana.novakova@courtofmoravia.com" autocomplete="off"><span class="err" id="e-email"></span></div>
+        </div>
+        <div class="row"><label class="lb" for="f-li">LINKEDIN PROFIL</label><input id="f-li" type="text" placeholder="linkedin.com/in/jana-novakova" autocomplete="off"><span class="err" id="e-li"></span></div>
+        <div class="row ex"><span class="lb" id="lb-ex">DOPLŇUJÍCÍ TEXT</span>
+        <div class="tb" role="toolbar" aria-label="Formátování">
+          <button class="tool" type="button" id="b-bold" title="Tučně (Ctrl+B)" aria-label="Tučně" aria-pressed="false"><b>B</b></button>
+          <button class="tool" type="button" id="b-ital" title="Kurzíva (Ctrl+I)" aria-label="Kurzíva" aria-pressed="false"><i>I</i></button>
+          <button class="tool" type="button" id="b-link" title="Odkaz" aria-label="Odkaz" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></button>
+          <button class="tool" type="button" id="b-red" title="Červená barva" aria-label="Červená barva" aria-pressed="false"><span style="text-decoration:underline;text-underline-offset:3px">A</span></button>
+        </div>
+        <div class="ed" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lb-ex" spellcheck="true"></div>
+        </div>
+        <div class="lk" id="lkbar" hidden>
+          <input id="lk-url" type="text" placeholder="https://… nebo adresa@firma.cz" autocomplete="off" aria-label="Adresa odkazu">
+          <button class="tool" type="button" id="lk-ok" title="Vložit odkaz" aria-label="Vložit odkaz">✓</button>
+          <button class="tool" type="button" id="lk-x" title="Zavřít" aria-label="Zavřít">✕</button>
+        </div>
+      </div>
+    </div>
+    <details class="box" id="gd">
+      <summary>NÁVOD</summary>
+      <div class="bb"><div id="guide"></div></div>
+    </details>
+  </section>
+
+  <section class="col" aria-label="Náhled a výstup">
+    <div class="col" id="variants"></div>
+
+  </section>
+</main>
+<footer class="top bot">
+  <div class="cs l"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet" viewBox="0 0 88 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M56.2861 68.9365L65.1875 80.502L64.2246 83.6211H64.207L44.5449 90H43.3184L23.6396 83.6035L22.6758 80.4844L31.5781 68.9365L33.1553 68.166H54.709L56.2861 68.9365Z" fill="currentColor"/>
+<path d="M87.8096 36.9395V57.6523L87.4238 58.8271L74.9824 75.9648L71.7754 76.0176L62.6982 64.2412L62.3828 62.4189L69.0244 41.5312L70.2686 40.252L85.1455 35.0479L87.8096 36.9395Z" fill="currentColor"/>
+<path d="M17.541 40.2158L18.7852 41.4951L25.4268 62.3828L25.1113 64.2051V64.2227L16.0342 75.999L12.8271 75.9463L0.385742 58.8086L0 57.6338V36.9033L2.66309 35.0117L17.541 40.2158Z" fill="currentColor"/>
+<path d="M60.2451 38.2021L60.999 40.4443L55.1816 58.792L53.2715 60.1768H34.5557L32.6455 58.792L26.8281 40.4443L27.582 38.2021L42.7744 27.583H45.0703L60.2451 38.2021Z" fill="currentColor"/>
+<path d="M39.9209 1.89258L39.9385 1.91016V18.7852L39.0801 20.415L21.9248 32.4189L20.1201 32.6641L4.94434 27.3545C4.54133 26.0754 4.38342 25.567 3.98047 24.2881L16.3867 7.20215L17.3857 6.4834L37.3105 0L39.9209 1.89258Z" fill="currentColor"/>
+<path d="M70.4453 6.50098L71.4443 7.21973L83.8506 24.3047L82.8867 27.3711V27.3535L67.7295 32.6631L65.9248 32.418L48.7686 20.4141L47.9102 18.7852V1.90918L50.5391 0.0175781L70.4453 6.50098Z" fill="currentColor"/>
+</svg></div>
+  <div class="tc">
+    <div></div>
+    <div class="bar"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet" viewBox="0 0 885 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M883 -3.85972e-05L885 -3.86846e-05L885 22L883 22L883 -3.85972e-05ZM875.992 10.9961L877.992 10.9961L877.992 22L875.992 22L875.992 10.9961ZM868.984 10.9961L870.984 10.9961L870.984 22L868.984 22L868.984 10.9961ZM861.977 10.9961L863.977 10.9961L863.977 22L861.977 22L861.977 10.9961ZM854.969 10.9961L856.969 10.9961L856.969 22L854.969 22L854.969 10.9961ZM847.96 -3.70655e-05L849.96 -3.71529e-05L849.96 22L847.96 22L847.96 -3.70655e-05ZM840.952 -3.67592e-05L842.952 -3.68466e-05L842.952 22L840.952 22L840.952 -3.67592e-05ZM833.944 10.9961L835.944 10.9961L835.944 22L833.944 22L833.944 10.9961ZM826.937 -3.61465e-05L828.937 -3.6234e-05L828.937 22L826.937 22L826.937 -3.61465e-05ZM819.929 10.9961L821.929 10.9961L821.929 22L819.929 22L819.929 10.9961ZM812.921 10.9961L814.921 10.9961L814.921 22L812.921 22L812.921 10.9961ZM805.913 -3.52276e-05L807.913 -3.5315e-05L807.913 22L805.913 22L805.913 -3.52276e-05ZM798.905 10.9961L800.905 10.9961L800.905 22L798.905 22L798.905 10.9961ZM791.896 -3.46149e-05L793.896 -3.47023e-05L793.896 22L791.896 22L791.896 -3.46149e-05ZM784.889 -3.43086e-05L786.889 -3.4396e-05L786.889 22L784.889 22L784.889 -3.43086e-05ZM777.881 10.9961L779.881 10.9961L779.881 22L777.881 22L777.881 10.9961ZM770.873 10.9961L772.873 10.9961L772.873 22L770.873 22L770.873 10.9961ZM763.865 -3.33896e-05L765.865 -3.3477e-05L765.865 22L763.865 22L763.865 -3.33896e-05ZM756.857 -3.30833e-05L758.857 -3.31707e-05L758.857 22L756.857 22L756.857 -3.30833e-05ZM749.85 10.9961L751.85 10.9961L751.85 22L749.85 22L749.85 10.9961ZM742.842 -3.24706e-05L744.842 -3.25581e-05L744.842 22L742.842 22L742.842 -3.24706e-05ZM735.833 -3.21643e-05L737.833 -3.22517e-05L737.833 22L735.833 22L735.833 -3.21643e-05ZM728.825 10.9961L730.825 10.9961L730.825 22L728.825 22L728.825 10.9961ZM721.817 -3.15516e-05L723.817 -3.16391e-05L723.817 22L721.817 22L721.817 -3.15516e-05ZM714.81 10.9961L716.81 10.9961L716.81 22L714.81 22L714.81 10.9961ZM707.802 10.9961L709.802 10.9961L709.802 22L707.802 22L707.802 10.9961ZM700.794 10.9961L702.794 10.9961L702.794 22L700.794 22L700.794 10.9961ZM693.786 10.9961L695.786 10.9961L695.786 22L693.786 22L693.786 10.9961ZM686.777 -3.002e-05L688.777 -3.01074e-05L688.777 22L686.777 22L686.777 -3.002e-05ZM679.77 -2.97137e-05L681.77 -2.98011e-05L681.77 22L679.77 22L679.77 -2.97137e-05ZM672.762 10.9961L674.762 10.9961L674.762 22L672.762 22L672.762 10.9961ZM665.754 10.9961L667.754 10.9961L667.754 22L665.754 22L665.754 10.9961ZM658.746 -2.87947e-05L660.746 -2.88821e-05L660.746 22L658.746 22L658.746 -2.87947e-05ZM651.738 10.9961L653.738 10.9961L653.738 22L651.738 22L651.738 10.9961ZM644.73 10.9961L646.73 10.9961L646.73 22L644.73 22L644.73 10.9961ZM637.723 -2.78757e-05L639.723 -2.79632e-05L639.723 22L637.723 22L637.723 -2.78757e-05ZM630.714 -2.75694e-05L632.714 -2.76568e-05L632.714 22L630.714 22L630.714 -2.75694e-05ZM623.706 -2.72631e-05L625.706 -2.73505e-05L625.706 22L623.706 22L623.706 -2.72631e-05ZM616.698 10.9961L618.698 10.9961L618.698 22L616.698 22L616.698 10.9961ZM609.69 -2.66504e-05L611.69 -2.67378e-05L611.69 22L609.69 22L609.69 -2.66504e-05ZM602.683 -2.63441e-05L604.683 -2.64315e-05L604.683 22L602.683 22L602.683 -2.63441e-05ZM595.675 -2.60378e-05L597.675 -2.61252e-05L597.675 22L595.675 22L595.675 -2.60378e-05ZM588.667 -2.57315e-05L590.667 -2.58189e-05L590.667 22L588.667 22L588.667 -2.57315e-05ZM581.659 10.9961L583.659 10.9961L583.659 22L581.659 22L581.659 10.9961ZM574.65 -2.51188e-05L576.65 -2.52062e-05L576.65 22L574.65 22L574.65 -2.51188e-05ZM567.643 -2.48124e-05L569.643 -2.48999e-05L569.643 22L567.643 22L567.643 -2.48124e-05ZM560.635 10.9961L562.635 10.9961L562.635 22L560.635 22L560.635 10.9961ZM553.627 -2.41998e-05L555.627 -2.42872e-05L555.627 22L553.627 22L553.627 -2.41998e-05ZM546.619 10.9961L548.619 10.9961L548.619 22L546.619 22L546.619 10.9961ZM539.611 -2.35872e-05L541.611 -2.36746e-05L541.611 22L539.611 22L539.611 -2.35872e-05ZM532.604 -2.32808e-05L534.604 -2.33683e-05L534.604 22L532.604 22L532.604 -2.32808e-05ZM525.596 10.9961L527.596 10.9961L527.596 22L525.596 22L525.596 10.9961ZM518.587 -2.26682e-05L520.587 -2.27556e-05L520.587 22L518.587 22L518.587 -2.26682e-05ZM511.579 -2.23618e-05L513.579 -2.24493e-05L513.579 22L511.579 22L511.579 -2.23618e-05ZM504.571 10.9961L506.571 10.9961L506.571 22L504.571 22L504.571 10.9961ZM497.563 10.9961L499.563 10.9961L499.563 22L497.563 22L497.563 10.9961ZM490.556 10.9961L492.556 10.9961L492.556 22L490.556 22L490.556 10.9961ZM483.548 10.9961L485.548 10.9961L485.548 22L483.548 22L483.548 10.9961ZM476.54 10.9961L478.54 10.9961L478.54 22L476.54 22L476.54 10.9961ZM469.532 10.9961L471.532 10.9961L471.532 22L469.532 22L469.532 10.9961ZM462.523 -2.02175e-05L464.523 -2.0305e-05L464.523 22L462.523 22L462.523 -2.02175e-05ZM455.516 10.9961L457.516 10.9961L457.516 22L455.516 22L455.516 10.9961ZM448.508 10.9961L450.508 10.9961L450.508 22L448.508 22L448.508 10.9961ZM441.5 10.9961L443.5 10.9961L443.5 22L441.5 22L441.5 10.9961ZM434.492 -1.89923e-05L436.492 -1.90797e-05L436.492 22L434.492 22L434.492 -1.89923e-05ZM427.484 -1.86859e-05L429.484 -1.87734e-05L429.484 22L427.484 22L427.484 -1.86859e-05ZM420.477 10.9961L422.477 10.9961L422.477 22L420.477 22L420.477 10.9961ZM413.469 10.9961L415.469 10.9961L415.469 22L413.469 22L413.469 10.9961ZM406.46 -1.77669e-05L408.46 -1.78544e-05L408.46 22L406.46 22L406.46 -1.77669e-05ZM399.452 -1.74606e-05L401.452 -1.7548e-05L401.452 22L399.452 22L399.452 -1.74606e-05ZM392.444 10.9961L394.444 10.9961L394.444 22L392.444 22L392.444 10.9961ZM385.437 -1.6848e-05L387.437 -1.69354e-05L387.437 22L385.437 22L385.437 -1.6848e-05ZM378.429 -1.65416e-05L380.429 -1.66291e-05L380.429 22L378.429 22L378.429 -1.65416e-05ZM371.421 -1.62353e-05L373.421 -1.63227e-05L373.421 22L371.421 22L371.421 -1.62353e-05ZM364.413 -1.5929e-05L366.413 -1.60164e-05L366.413 22L364.413 22L364.413 -1.5929e-05ZM357.405 10.9961L359.405 10.9961L359.405 22L357.405 22L357.405 10.9961ZM350.396 -1.53163e-05L352.396 -1.54037e-05L352.396 22L350.396 22L350.396 -1.53163e-05ZM343.389 -1.501e-05L345.389 -1.50974e-05L345.389 22L343.389 22L343.389 -1.501e-05ZM336.381 10.9961L338.381 10.9961L338.381 22L336.381 22L336.381 10.9961ZM329.373 10.9961L331.373 10.9961L331.373 22L329.373 22L329.373 10.9961ZM322.365 10.9961L324.365 10.9961L324.365 22L322.365 22L322.365 10.9961ZM315.357 10.9961L317.357 10.9961L317.357 22L315.357 22L315.357 10.9961ZM308.35 10.9961L310.35 10.9961L310.35 22L308.35 22L308.35 10.9961ZM301.341 10.9961L303.341 10.9961L303.341 22L301.341 22L301.341 10.9961ZM294.333 -1.28657e-05L296.333 -1.29531e-05L296.333 22L294.333 22L294.333 -1.28657e-05ZM287.325 10.9961L289.325 10.9961L289.325 22L287.325 22L287.325 10.9961ZM280.317 10.9961L282.317 10.9961L282.317 22L280.317 22L280.317 10.9961ZM273.31 10.9961L275.31 10.9961L275.31 22L273.31 22L273.31 10.9961ZM266.302 10.9961L268.302 10.9961L268.302 22L266.302 22L266.302 10.9961ZM259.294 -1.13341e-05L261.294 -1.14215e-05L261.294 22L259.294 22L259.294 -1.13341e-05ZM252.286 10.9961L254.286 10.9961L254.286 22L252.286 22L252.286 10.9961ZM245.277 -1.07214e-05L247.277 -1.08088e-05L247.277 22L245.277 22L245.277 -1.07214e-05ZM238.27 -1.04151e-05L240.27 -1.05025e-05L240.27 22L238.27 22L238.27 -1.04151e-05ZM231.262 -1.01088e-05L233.262 -1.01962e-05L233.262 22L231.262 22L231.262 -1.01088e-05ZM224.254 10.9961L226.254 10.9961L226.254 22L224.254 22L224.254 10.9961ZM217.246 10.9961L219.246 10.9961L219.246 22L217.246 22L217.246 10.9961ZM210.238 -9.18981e-06L212.238 -9.27723e-06L212.238 22L210.238 22L210.238 -9.18981e-06ZM203.23 10.9961L205.23 10.9961L205.23 22L203.23 22L203.23 10.9961ZM196.223 10.9961L198.223 10.9961L198.223 22L196.223 22L196.223 10.9961ZM189.214 -8.2708e-06L191.214 -8.35822e-06L191.214 22L189.214 22L189.214 -8.2708e-06ZM182.206 -7.96448e-06L184.206 -8.0519e-06L184.206 22L182.206 22L182.206 -7.96448e-06ZM175.198 -7.65816e-06L177.198 -7.74558e-06L177.198 22L175.198 22L175.198 -7.65816e-06ZM168.19 10.9961L170.19 10.9961L170.19 22L168.19 22L168.19 10.9961ZM161.183 -7.04552e-06L163.183 -7.13294e-06L163.183 22L161.183 22L161.183 -7.04552e-06ZM154.175 10.9961L156.175 10.9961L156.175 22L154.175 22L154.175 10.9961ZM147.167 -6.43287e-06L149.167 -6.5203e-06L149.167 22L147.167 22L147.167 -6.43287e-06ZM140.159 10.9961L142.159 10.9961L142.159 22L140.159 22L140.159 10.9961ZM133.15 -5.82019e-06L135.15 -5.90761e-06L135.15 22L133.15 22L133.15 -5.82019e-06ZM126.143 -5.51387e-06L128.143 -5.60129e-06L128.143 22L126.143 22L126.143 -5.51387e-06ZM119.135 -5.20755e-06L121.135 -5.29497e-06L121.135 22L119.135 22L119.135 -5.20755e-06ZM112.127 10.9961L114.127 10.9961L114.127 22L112.127 22L112.127 10.9961ZM105.119 -4.5949e-06L107.119 -4.68233e-06L107.119 22L105.119 22L105.119 -4.5949e-06ZM98.1113 -4.28858e-06L100.111 -4.37601e-06L100.111 22L98.1113 22L98.1113 -4.28858e-06ZM91.1035 -3.98226e-06L93.1035 -4.06968e-06L93.1035 22L91.1035 22L91.1035 -3.98226e-06ZM84.0957 -3.67594e-06L86.0957 -3.76336e-06L86.0957 22L84.0957 22L84.0957 -3.67594e-06ZM77.0869 10.9961L79.0869 10.9961L79.0869 22L77.0869 22L77.0869 10.9961ZM70.0791 -3.06325e-06L72.0791 -3.15068e-06L72.0791 22L70.0791 22L70.0791 -3.06325e-06ZM63.0713 -2.75693e-06L65.0713 -2.84436e-06L65.0713 22L63.0713 22L63.0713 -2.75693e-06ZM56.0635 10.9961L58.0635 10.9961L58.0635 22L56.0635 22L56.0635 10.9961ZM49.0557 -2.14429e-06L51.0557 -2.23171e-06L51.0557 22L49.0557 22L49.0557 -2.14429e-06ZM42.0479 -1.83797e-06L44.0479 -1.92539e-06L44.0479 22L42.0479 22L42.0479 -1.83797e-06ZM35.04 10.9961L37.04 10.9961L37.04 22L35.04 22L35.04 10.9961ZM28.0322 10.9961L30.0322 10.9961L30.0322 22L28.0322 22L28.0322 10.9961ZM21.0234 10.9961L23.0234 10.9961L23.0234 22L21.0234 22L21.0234 10.9961ZM14.0156 10.9961L16.0156 10.9961L16.0156 22L14.0156 22L14.0156 10.9961ZM7.00781 -3.06321e-07L9.00781 -3.93744e-07L9.00781 22L7.00781 22L7.00781 -3.06321e-07ZM-4.80996e-07 10.9961L2 10.9961L2 22L0 22L-4.80996e-07 10.9961Z" fill="currentColor"/>
+</svg></div>
+    <div class="ver" id="ver"></div>
+  </div>
+  <div class="cs r"><svg aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet" viewBox="0 0 92 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6823 29.7967L26.8519 24.2973C26.5541 23.5707 26.4284 23.2707 26.1306 22.5442L22.6633 21.6243C22.1009 21.9576 21.7766 22.1375 21.2142 22.4708L18.2895 33.4429C17.9917 33.7429 17.7535 33.9829 17.4491 34.2895L6.55747 37.2359C6.22662 37.8025 6.04796 38.1291 5.71711 38.6957L9.46235 52.9541C9.78658 53.2674 10.0446 53.5074 10.3689 53.8207L40.2315 60C40.827 59.1201 40.8667 59.0534 41.4623 58.1735L23.7088 31.0632C23.6956 30.6099 23.6889 30.2566 23.6757 29.8034L23.6823 29.7967ZM45.2207 16.6915H46.4118L52.6914 13.0319C52.9031 12.6653 53.0752 12.3653 53.2869 11.9987V4.69281C53.0752 4.32619 52.9031 4.02622 52.6914 3.65959L46.4118 0H45.2207L38.9412 3.65959C38.7294 4.02622 38.5574 4.32619 38.3457 4.69281V11.992C38.5574 12.3586 38.7294 12.6586 38.9412 13.0252L45.2207 16.6848V16.6915ZM13.5848 30.39C13.8825 30.09 14.1273 29.8433 14.4251 29.5434L16.3043 22.4842C16.1919 22.0709 16.1058 21.7442 16 21.331L10.8718 16.1649C10.4615 16.0515 10.1373 15.9649 9.72703 15.8582L2.7196 17.7514C2.42183 18.0513 2.177 18.298 1.87923 18.5979L0 25.6571C0.112489 26.0704 0.198511 26.3971 0.304383 26.8104L5.43258 31.9764C5.84283 32.0898 6.16707 32.1764 6.57732 32.2831L13.5848 30.39ZM74.1702 34.2895C73.8725 33.9896 73.6342 33.7496 73.3299 33.4429L70.4051 22.4708C69.8427 22.1375 69.5185 21.9576 68.956 21.6243L65.4953 22.5442C65.1975 23.2707 65.0718 23.5707 64.7741 24.2973L67.9436 29.7967C67.9304 30.25 67.9238 30.6033 67.9105 31.0565L50.157 58.1669C50.7526 59.0468 50.7923 59.1134 51.3878 59.9933L81.2505 53.814C81.5747 53.5007 81.8327 53.2607 82.157 52.9474L85.9022 38.689C85.5714 38.1224 85.3927 37.7958 85.0619 37.2292L74.1702 34.2829V34.2895ZM62.3655 29.63L55.7484 18.1513C55.1132 17.9847 54.7625 17.8847 54.1273 17.718L46.4052 22.2175H45.2141L37.4921 17.718C36.8568 17.8847 36.5061 17.9847 35.8709 18.1513L29.2539 29.63C29.2671 30.0833 29.2737 30.4366 29.287 30.8899L44.8105 54.6073H46.789L62.3191 30.8899C62.3324 30.4366 62.339 30.0833 62.3522 29.63H62.3655ZM88.913 17.7447L81.9055 15.8516C81.4953 15.9649 81.171 16.0515 80.7608 16.1582L75.6326 21.3243C75.5201 21.7376 75.4341 22.0642 75.3282 22.4775L77.2074 29.5367C77.5052 29.8367 77.75 30.0767 78.0478 30.3833L85.0552 32.2764C85.4655 32.1631 85.7897 32.0764 86.2 31.9698L91.3282 26.8037C91.4407 26.3904 91.5267 26.0638 91.6326 25.6505L89.7533 18.5913C89.4556 18.2913 89.2107 18.0447 88.913 17.7447Z" fill="currentColor"/>
+</svg></div>
+</footer>
+<script>
+(function(){
+'use strict';
+const CFG={VERSION:'v0.8 2026-12-06',
+  ICON_BASE:'https://raw.githubusercontent.com/kws-com/com-design.md/main/pngs/',                       /* např. 'https://courtofmoravia.com/podpis/' (s lomítkem na konci) */
+  WEB_URL:'https://courtofmoravia.com',
+  WEB_LABEL:'courtofmoravia.com',
+  MAIL_DOMAIN:'courtofmoravia.com'      /* doména pro automaticky doplněný e-mail */
+};
+const RED='#CF1717',INK='#121212';
+const DEFAULT_EXTRA='⚙️ Chtěli byste sladit firemní priority, zefektivnit hodnotové toky a snížit u vašich lidí stres z nestíhání?\n🚀 Dostaňte svou organizaci na nový level naší metodikou, která změní váš pohled i přístup.\n📜 Jste na LinkedIn? Dobře Vy! Máme pro vás novinky z branže – Court of Moravia';
+const LS='com-podpis-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const VARS=[['first','PRVNÍ E-MAIL'],['reply','ODPOVĚĎ']];
+const S={pre:'',name:'',post:'',role:'',phone:'',email:'',li:'',extra:'',extraEdited:false,emailManual:false};
+
+/* ---------- uložení ---------- */
+function load(){try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r)Object.assign(S,r)}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+let tm;
+function status(m){const n=$('#stat');n.textContent=m;clearTimeout(tm);tm=setTimeout(()=>{n.textContent=''},3500)}
+
+/* ---------- normalizace ---------- */
+function fmtPhone(v){
+  let t=v.trim();if(!t)return '';
+  let d=t.replace(/[^\d+]/g,'');
+  if(d.startsWith('00'))d='+'+d.slice(2);
+  if(/^42[01]\d{9}$/.test(d))d='+'+d;
+  if(/^\d{9}$/.test(d))d='+420'+d;
+  const m=d.match(/^\+(42[01])(\d{9})$/);
+  if(m)return '+'+m[1]+' '+m[2].replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
+  return t;
+}
+const telHref=v=>'tel:'+v.replace(/[^\d+]/g,'');
+function normLi(v){
+  let t=v.trim();if(!t)return null;
+  if(!/[./]/.test(t))t='linkedin.com/in/'+t;
+  if(t.startsWith('/'))t='linkedin.com'+t;
+  if(!/^https?:\/\//i.test(t))t='https://'+t;
+  let u;try{u=new URL(t)}catch(e){return {err:'Neplatná adresa.'}}
+  if(!/(^|\.)linkedin\.com$/i.test(u.hostname))return {err:'Adresa musí vést na linkedin.com.'};
+  const path=u.pathname.replace(/\/+$/,'');
+  if(path.length<4)return {err:'Chybí část s profilem, např. /in/jmeno.'};
+  return {href:'https://www.linkedin.com'+path+'/',label:'linkedin.com'+path};
+}
+function autoMail(n){
+  const w=n.trim().split(/\s+/).map(x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9-]/g,'')).filter(Boolean);
+  return w.length>1?w[0]+'.'+w[w.length-1]+'@'+CFG.MAIL_DOMAIN:'';
+}
+const emailOk=v=>/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(v);
+function safeHref(h){
+  h=(h||'').trim();if(!h)return null;
+  if(/^(https?:|mailto:|tel:)/i.test(h))return h;
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(h))return 'mailto:'+h;
+  if(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(h))return 'https://'+h;
+  return null;
+}
+
+/* ---------- čištění doplňujícího textu ---------- */
+const isRed=c=>{if(!c)return false;c=c.trim().toLowerCase();if(c==='#cf1717')return true;const m=c.match(/^rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/);return !!m&&+m[1]===207&&+m[2]===23&&+m[3]===23};
+const BLOCK=new Set(['DIV','P','LI','UL','OL','H1','H2','H3','H4','H5','H6','BLOCKQUOTE']);
+function sanitize(root){
+  let out='';
+  const brEnd=()=>/<br>$/.test(out);
+  (function walk(n){
+    if(n.nodeType===3){out+=esc(n.nodeValue.replace(/ /g,' '));return}
+    if(n.nodeType!==1)return;
+    const t=n.tagName;
+    if(t==='BR'){out+='<br>';return}
+    if(t==='SCRIPT'||t==='STYLE')return;
+    const blk=BLOCK.has(t);
+    if(blk&&out&&!brEnd())out+='<br>';
+    const st=n.style||{};
+    const bold=t==='B'||t==='STRONG'||/^(bold|[6-9]00)$/.test(st.fontWeight||'');
+    const ital=t==='I'||t==='EM'||st.fontStyle==='italic';
+    const red=(t==='FONT'&&isRed(n.getAttribute('color')))||isRed(st.color);
+    const href=t==='A'?safeHref(n.getAttribute('href')):null;
+    const op=[],cl=[];
+    if(href){op.push('<a href="'+esc(href)+'" target="_blank" style="color:'+RED+';text-decoration:underline;">');cl.unshift('</a>')}
+    else if(red){op.push('<span style="color:'+RED+';">');cl.unshift('</span>')}
+    if(bold){op.push('<strong>');cl.unshift('</strong>')}
+    if(ital){op.push('<em>');cl.unshift('</em>')}
+    out+=op.join('');
+    n.childNodes.forEach(walk);
+    out+=cl.join('');
+    if(blk&&out&&!brEnd())out+='<br>';
+  })(root);
+  return out.replace(/(<br>){3,}/g,'<br><br>').replace(/^(<br>)+/,'').replace(/(<br>)+$/,'').trim();
+}
+function plainToHtml(t){return esc(t).replace(/\r?\n/g,'<br>')}
+const extraHtml=()=>S.extraEdited?S.extra:sanitize(Object.assign(document.createElement('div'),{innerHTML:plainToHtml(DEFAULT_EXTRA)}));
+
+/* ---------- validace ---------- */
+const T={};
+function check(){
+  const err={},li=normLi(S.li),miss=[];
+  if(!S.name.trim())miss.push('jméno a příjmení');
+  if(!S.role.trim())miss.push('pracovní pozice');
+  if(!S.phone.trim())miss.push('telefon');
+  if(!S.email.trim())miss.push('e-mail');
+  else if(!emailOk(S.email.trim()))err.email='E-mail nemá platný tvar.';
+  if(li&&li.err)err.li=li.err;
+  return {err,miss,li:li&&!li.err?li:null};
+}
+
+/* ---------- sestavení podpisu ---------- */
+const FA='font-family:Arial,Helvetica,sans-serif;',FR='font-family:Roboto,Arial,Helvetica,sans-serif;';
+const ICON_DATA={"phone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAABECAYAAAA4E5OyAAAABmJLR0QA/wD/AP+gvaeTAAAFIElEQVR4nO2aXWgcVRTH/2dmY5zVJDt3VqgWa32wWD9b2gr6YEFq2qKF1IdalIBaRH0XlApFQQR98UWRghastWCMSNFAsI0vRVuxIQoRSylaoZXq7txJNtLZJjtzfLABCUl27p2PncD8Xueec+7899xz7z2zQEFBQUFBQUFBZ6A4xpVKZathGPsBPAigBGASwIdSyo8ABMlNMzu0BbFt+0Uieg+AucjjMdM0B2q12j/xppc9WoIIIZ4HcLCN/fcAdkopG/rTyx5D1SCiGADwEICxvr4+W3962aMkiIIY82w2TfN4b2+v0Jte9kQWREOMeTatJFEivZxt208R0ZGYu9KZIAj6p6envRg+UqftC1ar1ZvDMDwH4MYE4o23Wq3+RqMhE/CVCm2XTBiGLyQkBgBs6urqOlGtVnsS8pc4UWpIf5IBmXljEATvJ+kzSdouGSGEBJD01hkAWCulvJiw39hEyZDeFOKaRLQ5Bb+xiSLIlQzmkRuiCHI5hbhhEAQTKfiNTRRBJlOIOzw1NfVHCn5j01YQIvox4ZinWq3WSwn7TIwognyTUKxfiOhZKeXWPB/MohzFDSHEBQC3agchesd13f0roWkUpYaERPSpbgAiOuq67isrQQxEve0ahqHbEuQgCPZr2HWMSILUarXzAIY0/F/I626yFJH7Icz8FgBW9B+rid0JIgvied4kMx9T9H+bbdtr1KfVOZRaiKZpvgkgVDAhAHvVp9U5lASp1+vjRHRQxYaInlniU0UuUe66M/OrAC4pmKwXQjynGqdT6H6X2QPgMwWTy0EQ3JX3fip0MgQApJRDRPSVgsmqUql0eCXsOtpr27Ksk0Q0COCGiCbrLMvyfN//QTdmFsT6xYQQjwIYVci0AMBeKeVwnLiVSqViGMZuAHcDaDDzmOd538XxOU/sFBZCHADwRuSARFeZeUBKOaoTz7btx4joYwDOgkcjQRAMxq1TSaxpQwgxAmCHgs0sM+/zPO+ISqBKpXK/YRinAVy/xJCf5ubmts3MzLgqfv+PVlFdQDg3NzcIQOXOch0RHRZCvK5SxwzDeG0ZMQBgQ1dX14menp6F2ROZxKq+4zh3MvNJAFVF05NhGA62uwTatn0vEU1EFFA7UxLdBh3H2cLM32p86bvCzO+apvl2vV6fWfjQtu01RHQcwDoFn1qiJH4ucBxnG4Cvmblbw3wKwBARfd5qtX4zDGM1EQ0A2AegT8OfsiipHJQcxxlg5uGc3GF+viZKPcrgVCbs+/5Zy7IuAng8ocIdh1WmafaXSqXh2dlZv93g1CYrpTwE4EkiuppWDAU2lEql4Wv/lFyWVFPa9/1fy+XyKQC7AejUlMQgorWWZV3yfX98uXGpp7PrumOGYTxCRLW0Y0VgT7sBmazver1+BsDDAH7PIt4ytP22lFnBc133bKvV2gxgJKuYi/B3uwGZ7gCNRkNKKXcBONCJD1dE1PZC2bGGzbXWwVGNo74ufwZBcE+723DHzghSyuMANma0hKaJ6IkorYFctPRs295FRB8AWJ2C+2kAO6SUp6MMzsPRGs1m81x3d/chIioD2JLgD6UkBvIiCP4Tpen7/mi5XB4FcAuAO2IKM01E26WUSj3cXCyZxbBt+z4ALxPR0xq1Tjkz5slNhiyk2Wz+1Ww2v7Qs6wsAswBuj9JnYebzAHZ6nrfsEX0pcpshi2AKIR4AsJ2INgFYz8w3EVE3M9eJaIKZj0kpPwGQhwtlQUFBQUFBQYES/wLXBbQVmargYQAAAABJRU5ErkJggg==", "mail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAABECAYAAAA4E5OyAAAABmJLR0QA/wD/AP+gvaeTAAAEVklEQVR4nO3aTW8bRRgH8P9jp029lWztrBRffDASlShHPgBSpUaEivckLS+hhwIHuNEbZ6TewkegLUKoCUlcwouKqODIlVsPcLCQL5ays9Eiv8RO9uHQnSqKd7O79o6TVvOXothPZjazP82MnYwBExMTExMTExMTExMTE5NnLZS24dzcXHV/f/8hgBcAzOgdVm4ZAPgLwLyU0k/ToZj2yp1Op2NZVhvAUpZ+J5wBEX0ipXyUtkMhqUGlUnlOPXZdd4uI3gUwnGSU0wgR7THzsuu6D1Xt8L3EJRGkWCw2hBA31XPXdbcAvHeaUYhoLwiCRc/zflY1IcTNYrF4P6lvIgiAFwGsHkaRUm6eVpQ4DACrAC4m9U8Dcib8vuo4zheqGKK8D2B/3MFryCAIgqUjGJ+HGDh0L7FJA/IkzHzrCMpGOFNOA8qAmRc9z/tJFUKMr7JcJBMI4lFOeqYMmHlpUgyMA4JolO9PEEVh/KgK42JgXBDEo3wwZZRBoVBYzgsDk4AgGmV9iiiDQqGwvLOzs60Kk2JgUhCcHIoWDOQBgniUFU0oAyK6qgMDeYEgGmVNA8qAiK66rvuDKuSJgTxBEIPCzB8COMjh8kMiuqYTA3mDIALF87x7zLwyIcownBlP/hbRgQEdIIhBIaKPAQRjXG5qGNAFgggU13XvAMiKopbJVDCgEwQAgiC4Ua1Wz6vnUsrbRPRRShSF0VCFarV6npk/0zZgzSBNZp5vt9udw0XXde+kQBnBAIB2u90hokvM/I+uQesCaQZBcGl3d7cZPj/jOM5l9cOE5TOCYdv2lVqtVsLjWdbSiaIDZATDtu11Zv7VcZzrqpGU8nYEygiGEOIaEW13u90HavnpRMkb5CjGWdu214noLQAFZv7atu0V1TjcU24A6AH4LwJjGcC34T+1Xx4Ohw3dMyXxGEIIwSmvFYWxFmIczgEzX/c87ztVqNfr55rNZhAeG6jfuwjgXsSRx2+WZb3ZarV6YbsaM/9BRM+nGaSU8th7zmuGjGA4jrMRgQEARSK6G97w487NZj8lBgDMd7vdRr1ePwcNMyUPkKMYs47jbDLz68f0mQGwJoT4slKp2KpYLpeFbdu3AKwlHIa94vu+FpRJl0wUxgYzv5ZhDPsA/g4fX8h4KvigXC6/Hc6wVMtH55KJ3EAzYiAEuBh+ZT0iXfB9/36eM2VckLg9441xBzJBcl0+44BEYiTsGbqzkBdKVpAojKQNdFrJBSULSNyrSdY9Q2cWfN/fAjCLMVHSgMicXk2mlVeFEI0YlJ2kzomf87Asywbwqed5/4alWSHEJoDTiKFyoVQqvdTr9TYBHPR6Pd+yrAYzF/r9/u/HdUz9CSIAqNVqpW63uw3gcormpyG/SCnfAbCXtkPqPeQpxACAK+Fsnk3bIfUboX6/P0NE3zDzn0R0duwhTjHMvMfMj2q1WqHVap30cExMTExMTExMTExMTExMTExMnob8D/k411MY1pk9AAAAAElFTkSuQmCC", "linkedin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAABECAYAAAA4E5OyAAAABmJLR0QA/wD/AP+gvaeTAAADRUlEQVR4nO2YPWwURxTH/2+9CC6W7NvdExtFlhWjCAGKlA4okKAyBZKVNDFNIqWgQJELGoQiUSORUKSBKgV0QEOB+IgUhC0KSOo4SYG4gqSxd3YvjnTGtzcvjQtYGfuNuY+xeL9y7v/mvf1Jt5pZQFEURVEUZTiQa0EUReNEdA7ALBFNAfiXmReI6Pssy571Z8zB4SSk0Wjst9Y+ADC1wc8M4Lwx5ofejTd4RqTBNE1Hu93uPIBP3hIhANO1Wu33dru92LsRB0sgDXY6nbMA9guil11E+4ZYCIBZYW4qjuPD25xn6LgIOdinrFe4COE+Zb3CRciffcp6hVgIM98SRpvGmF+3P9JwEQsJw/AaET0XRM8D6L7bWMNDLGRpaek/Zp4B8PItESaii8aY270bb/A4nRfa7fZSGIY3RkZGQgCTAMaI6BWAR0EQnMmy7Eb/Rt0BTExM1IY9g6IMFufr/5AJ6/X6RBiGMQAqyzIriuJvAJ1eNRALSdN0b6fT+XzLDYmeZ1n2S3W9Xq/XgyD4cqt6a+3PRVE0X1vanSTJaWb+CsBRAKOVkhLAIoCHQRD8tLy8/Jf0mTacXxpMkuQIMz8VRG8aY05vUH+Amf/YciCiL7IsuwMAcRyfBHAVwD7hmBbAdWY+l+d5S1jzBi5H94ESRdEFAPcdZGD9eb4hoqeNRuOj7fT1UkiSJHNEdOkd3nEHrLX3AOx2LfRRyKfMfKUH+3wWx/EF1yLvhDDzdwB29Wi7uTRNqy/hTfFOCIBenn6TtbW1r10KfBTSU4jolEt+JwlpbfNL3DGXS6zXQojorrX2xNjYWM0YUzfG1Ky1x5n5scM241EUHZKGvRXCzJeyLJspimK+2Wyuri+/KopiIc/z6fUzipSPpUFfhfyW5/nFTf4inW63+630DhMEwaS0sZdCmPnHrT5DtlqtF8z8RLjfh9LePgrhsiwfSoJEJBIC4ANpcx+F/LOysrIsCQo/eoOI9kib+ygkd8iKbrTM/H4IYeZVQQwul0QfhaxIg0EQSIWI8U4IEVlptixLcVaKd0KGjQqpoEIqqJAKKqSCCqmgQiqokAoqpIIKqaBCKqiQCiqkggqpoEIURVEURVEUZUfwP9Iy+Y2b/gQQAAAAAElFTkSuQmCC", "web": "data:image/png;base64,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"};
+const iconBase=()=>{const b=(CFG.ICON_BASE||'').trim();return b?b.replace(/\/*$/,'/'):''};
+function build(variant){
+  const c=check(),base=iconBase();
+  const pre=S.pre.trim(),nme=S.name.trim()||(pre?'':'Jméno Příjmení'),post=S.post.trim().replace(/^,\s*/,'');
+  const nm=(pre?esc(pre)+' ':'')+(nme?'<span style="font-weight:700;">'+esc(nme)+'</span>':'')+(post?', '+esc(post):'');
+  const ex=variant==='first'?extraHtml():'';
+  const rows=[];
+  if(S.phone.trim()){const p=fmtPhone(S.phone);rows.push({k:'phone',m:'T',href:telHref(p),text:p})}
+  if(S.email.trim())rows.push({k:'mail',m:'E',href:'mailto:'+S.email.trim(),text:S.email.trim()});
+  if(c.li)rows.push({k:'linkedin',m:'in',href:c.li.href,text:c.li.label});
+  rows.push({k:'web',m:'W',href:CFG.WEB_URL,text:CFG.WEB_LABEL});
+  const role=S.role.trim();
+  const tail=ex?24:0;
+  let h='<table role="presentation" width="648" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:648px;max-width:648px;background-color:#FFFFFF;border-collapse:collapse;"><tr><td style="padding:24px;background-color:#FFFFFF;">';
+  h+='<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;border-collapse:collapse;">';
+  h+='<tr><td colspan="2" style="'+FR+'font-size:18px;line-height:21px;font-weight:400;color:'+RED+';padding:0 0 '+(role?8:16)+'px 0;">'+nm+'</td></tr>';
+  if(role)h+='<tr><td colspan="2" style="'+FR+'font-size:14px;line-height:16px;font-weight:700;color:'+INK+';padding:0 0 16px 0;">'+esc(role)+'</td></tr>';
+  rows.forEach((r,i)=>{
+    const pb=i===rows.length-1?(ex?24:8):8;
+    const src=base?base+r.k+'.png':ICON_DATA[r.k];
+    const ic='<img src="'+esc(src)+'" width="17" height="17" alt="" style="display:block;border:0;width:17px;height:17px;">';
+    h+='<tr><td width="23" valign="middle" style="width:23px;padding:0 6px '+pb+'px 0;vertical-align:middle;line-height:17px;">'+ic+'</td>';
+    h+='<td valign="middle" style="'+FR+'font-size:13px;line-height:17px;vertical-align:middle;padding:0 0 '+pb+'px 0;"><a href="'+esc(r.href)+'" target="_blank" style="color:'+RED+';text-decoration:underline;"><span style="color:'+RED+';text-decoration:underline;">'+esc(r.text)+'</span></a></td></tr>';
+  });
+  if(ex)h+='<tr><td colspan="2" style="'+FR+'border-top:1px solid '+RED+';padding:24px 0 0 0;font-size:12px;line-height:20px;color:'+INK+';"><div style="max-width:537px;color:'+INK+';">'+ex+'</div></td></tr>';
+  h+='</table></td></tr></table>';
+  return h;
+}
+
+/* ---------- vykreslení ---------- */
+function setIn(id,v){const e=$(id);if(e.value!==v)e.value=v}
+function paint(k,h){
+  const el=$('#sig-'+k),sr=el.shadowRoot||el.attachShadow({mode:'open'});
+  if(el._h===h)return;el._h=h;
+  sr.innerHTML='<style>:host{all:initial;display:block;width:648px;background:#fff}</style><div>'+h+'</div>';
+}
+function render(){
+  $('#ver').textContent=CFG.VERSION;
+  const c=check();
+  const need=(k,id,msg)=>{const bad=T[k]&&c.miss.includes(msg);$('#e-'+k).textContent=bad?'Povinné pole.':'';$('#f-'+k).setAttribute('aria-invalid',String(bad))};
+  need('name','','jméno a příjmení');need('role','','pracovní pozice');need('phone','','telefon');
+  const em=c.err.email||(T.email&&c.miss.includes('e-mail')?'Povinné pole.':'');
+  $('#e-email').textContent=em;$('#f-email').setAttribute('aria-invalid',String(!!em));
+  $('#e-li').textContent=c.err.li||'';$('#f-li').setAttribute('aria-invalid',String(!!c.err.li));
+  VARS.forEach(v=>{const h=build(v[0]);paint(v[0],h)});
+  const bad=c.miss.length>0||Object.keys(c.err).length>0;
+  document.querySelectorAll('[data-copy]').forEach(b=>{b.disabled=bad;b.title=bad?'Nejdřív vyplň povinná pole.':''});
+  renderGuide();
+}
+
+/* ---------- kopírování ---------- */
+function tmp(v){
+  const d=document.createElement('div');d.innerHTML=build(v);
+  d.style.cssText='position:fixed;left:-9999px;top:0;width:648px;background:#fff';
+  document.body.append(d);return d;
+}
+function selCopy(v){
+  const d=tmp(v),r=document.createRange();r.selectNodeContents(d);
+  const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  s.removeAllRanges();d.remove();return ok;
+}
+function textOf(v){const d=tmp(v),t=d.innerText;d.remove();return t.replace(/\n{3,}/g,'\n\n').trim()}
+async function copyRich(v){
+  const html=build(v),lab=VARS.find(x=>x[0]===v)[1];
+  try{
+    if(!navigator.clipboard||!window.ClipboardItem)throw 0;
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html':new Blob(['<meta charset="utf-8">'+html],{type:'text/html'}),
+      'text/plain':new Blob([textOf(v)],{type:'text/plain'})})]);
+    status('ZKOPÍROVÁNO · '+lab);return;
+  }catch(e){}
+  if(selCopy(v)){status('ZKOPÍROVÁNO · '+lab);return}
+  status('KOPÍROVÁNÍ SELHALO · OZNAČ PODPIS MYŠÍ A STISKNI CTRL+C');
+}
+
+/* ---------- návody ---------- */
+const GUIDE=[
+ 'Klikni na **Zkopírovat podpis** u **První e-mail**.',
+ 'Jdi na **Gmail** → vpravo nahoře klikni na ozubené kolo → záložka **Obecné** → scrollni do sekce **Podpis**.',
+ 'Klikni na **Vytvořit nový**.',
+ 'Pojmenuj ho např. „CoM první e-mail“.',
+ 'Klikni do pole podpisu a vlož.',
+ '**Zkontroluj ikony, barvy a odkazy.**',
+ 'Totéž pro podpis **Odpověď**, pojmenuj ho např. „CoM odpověď“.',
+ 'Níže u **Výchozí podpis** nastav „Pro nové e-maily“ na „CoM první e-mail“ a „Při odpovědi a přeposílání“ na „CoM odpověď“.',
+ 'Dole klikni na **Uložit změny**.'
+];
+function renderGuide(){
+  const g=$('#guide');if(g.firstChild)return;
+  const ol=document.createElement('ol');ol.className='steps';
+  GUIDE.forEach(t=>{const li=document.createElement('li');t.split('**').forEach((x,n)=>{if(!x)return;if(n%2){const b=document.createElement('b');b.textContent=x;li.append(b)}else li.append(x)});ol.append(li)});
+  g.append(ol);
+}
+
+/* ---------- editor ---------- */
+const ed=$('#ed');
+let savedRange=null;
+function setEd(html){ed.innerHTML=html}
+function syncEx(){S.extra=sanitize(ed);S.extraEdited=true;save();render();updateTools()}
+function keepSel(e){e.preventDefault()}
+function cmd(c,v){ed.focus();document.execCommand(c,false,v||null);syncEx()}
+['b-bold','b-ital','b-link','b-red'].forEach(id=>$('#'+id).addEventListener('mousedown',keepSel));
+$('#b-bold').addEventListener('click',()=>cmd('bold'));
+$('#b-ital').addEventListener('click',()=>cmd('italic'));
+$('#b-red').addEventListener('click',()=>{
+  ed.focus();
+  let cur='';try{cur=document.queryCommandValue('foreColor')}catch(e){}
+  document.execCommand('styleWithCSS',false,true);
+  document.execCommand('foreColor',false,isRed(cur)?INK:RED);
+  document.execCommand('styleWithCSS',false,false);
+  syncEx();
+});
+$('#b-link').addEventListener('click',()=>{
+  if($('#b-link').getAttribute('aria-pressed')==='true'){ed.focus();document.execCommand('unlink');syncEx();return}
+  const s=window.getSelection();
+  savedRange=s.rangeCount&&ed.contains(s.anchorNode)?s.getRangeAt(0).cloneRange():null;
+  $('#lkbar').hidden=false;$('#lk-url').value='';$('#lk-url').focus();
+});
+function closeLk(){$('#lkbar').hidden=true;ed.focus()}
+function restore(){ed.focus();if(savedRange){const s=window.getSelection();s.removeAllRanges();s.addRange(savedRange)}}
+function applyLink(){
+  const h=safeHref($('#lk-url').value);
+  if(!h){$('#lk-url').setAttribute('aria-invalid','true');return}
+  $('#lk-url').setAttribute('aria-invalid','false');
+  restore();
+  const s=window.getSelection();
+  if(!s.rangeCount||s.isCollapsed)document.execCommand('insertHTML',false,'<a href="'+esc(h)+'">'+esc($('#lk-url').value.trim())+'</a>');
+  else document.execCommand('createLink',false,h);
+  $('#lkbar').hidden=true;syncEx();
+}
+$('#lk-ok').addEventListener('click',applyLink);
+$('#lk-url').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyLink()}if(e.key==='Escape')closeLk()});
+$('#lk-x').addEventListener('click',closeLk);
+function updateTools(){
+  const s=window.getSelection();
+  if(!s.rangeCount||!ed.contains(s.anchorNode))return;
+  let n=s.getRangeAt(0).startContainer;
+  if(n.nodeType===1&&n.childNodes[s.getRangeAt(0).startOffset])n=n.childNodes[s.getRangeAt(0).startOffset];
+  const el=n.nodeType===1?n:n.parentElement;
+  const cs=getComputedStyle(el);
+  let a=el;while(a&&a!==ed&&a.tagName!=='A')a=a.parentElement;
+  const set=(id,v)=>$(id).setAttribute('aria-pressed',String(!!v));
+  let bo=false;for(let x=el;x&&x!==ed;x=x.parentElement)if(/^(B|STRONG)$/.test(x.tagName)||/^(bold|[6-9]00)$/.test(x.style.fontWeight))bo=true;
+  set('#b-bold',bo);set('#b-ital',cs.fontStyle==='italic');set('#b-red',isRed(cs.color));set('#b-link',a&&a!==ed);
+}
+document.addEventListener('selectionchange',updateTools);
+ed.addEventListener('input',syncEx);
+ed.addEventListener('paste',e=>{
+  e.preventDefault();
+  const t=(e.clipboardData||window.clipboardData).getData('text/plain');
+  document.execCommand('insertText',false,t);
+});
+ed.addEventListener('drop',e=>e.preventDefault());
+
+/* ---------- pole ---------- */
+const MAP={'#f-pre':'pre','#f-name':'name','#f-post':'post','#f-role':'role','#f-phone':'phone','#f-email':'email','#f-li':'li'};
+['name','role','phone','email'].forEach(k=>$('#f-'+k).addEventListener('blur',()=>{T[k]=true;render()}));
+Object.keys(MAP).forEach(sel=>$(sel).addEventListener('input',e=>{S[MAP[sel]]=e.target.value;save();render()}));
+$('#f-name').addEventListener('input',()=>{if(!S.emailManual){S.email=autoMail(S.name);setIn('#f-email',S.email);save();render()}});
+$('#f-email').addEventListener('input',e=>{S.emailManual=e.target.value.trim()!=='';if(!S.emailManual){S.email=autoMail(S.name);setIn('#f-email',S.email)}save();render()});
+$('#f-phone').addEventListener('blur',e=>{S.phone=fmtPhone(e.target.value);e.target.value=S.phone;save();render()});
+$('#f-email').addEventListener('blur',e=>{let v=e.target.value.trim();if(v&&!v.includes('@'))v+='@'+CFG.MAIL_DOMAIN;if(v)S.emailManual=true;S.email=v;e.target.value=S.email;save();render()});
+$('#f-li').addEventListener('blur',e=>{const l=normLi(e.target.value);if(l&&!l.err){S.li=l.label;e.target.value=S.li}save();render()});
+VARS.forEach(v=>{
+  const k=v[0],box=document.createElement('div');box.className='box';
+  box.innerHTML='<div class="bh"><span>'+v[1]+'</span></div><div class="bb"><div class="paper"><div class="sig" id="sig-'+k+'" role="img" aria-label="Náhled podpisu: '+v[1]+'"></div></div>'
+    +'<div class="btns"><button class="btn" type="button" data-copy="rich">KOPÍROVAT PODPIS</button></div></div>';
+  box.querySelector('[data-copy=rich]').addEventListener('click',()=>copyRich(k));
+  $('#variants').append(box);
+});
+
+
+/* ---------- start ---------- */
+load();
+Object.keys(MAP).forEach(sel=>setIn(sel,S[MAP[sel]]||''));
+S.emailManual=S.email!==''&&S.email!==autoMail(S.name);
+setEd(extraHtml());
+render();
+})();
+</script>
+</body>
+</html>
