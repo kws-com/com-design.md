@@ -30,8 +30,8 @@ button{text-transform:uppercase}
 .bot{top:auto;bottom:0}
 .bot .cs::before{bottom:auto;top:0}
 .bot .tc{border-bottom:0;border-top:1px solid var(--black-l)}
-.bar{justify-self:center;width:460px;max-width:100%;height:37px;color:var(--grey-d);display:flex}
-.bar svg{width:100%;height:100%;display:block}
+.bar{justify-self:center;max-width:100%;height:30px;color:var(--grey-d);display:flex}
+.bar svg{width:auto;height:30px;display:block}
 .ver{text-transform:none;justify-self:end;color:var(--grey);font-size:14px;white-space:nowrap}
 .mid{color:var(--grey);justify-self:center;white-space:nowrap}
 .rt{justify-self:end;font-size:14px;color:var(--white);background:var(--grey-d);padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -54,7 +54,7 @@ button{text-transform:uppercase}
 .lk{display:flex;gap:8px;align-items:center}
 .lk input{flex:1}
 /* layout */
-main{flex:1 0 auto;padding:12px 66px;display:grid;grid-template-columns:minmax(0,1fr) 682px;gap:var(--space-4);align-items:start}
+main{flex:1 0 auto;padding:12px 66px;display:grid;grid-template-columns:minmax(0,900px) 682px;justify-content:center;gap:var(--space-4);align-items:start}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .box{display:flex;flex-direction:column;min-width:0}
 .bh,.box>summary{width:fit-content;max-width:100%;display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);flex-wrap:wrap;padding:var(--space-2) var(--space-4);border:1px solid var(--black-l);border-bottom:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem);color:var(--white);font-size:16px;letter-spacing:.04em;list-style:none}
@@ -64,11 +64,12 @@ main{flex:1 0 auto;padding:12px 66px;display:grid;grid-template-columns:minmax(0
 .box:not([open])>summary{border-bottom:1px solid var(--black-l)}
 #gd>summary{width:100%;display:list-item;list-style:inside disclosure-closed}
 #gd[open]>summary{list-style-type:disclosure-open}
-#gd .bb{padding:16px 32px}
+#gd .bb{padding:10px 32px}
 #gd>summary::marker{color:var(--red);font-size:14px}
 .bb{border:1px solid var(--black-l);background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(1.25rem);backdrop-filter:blur(1.25rem);padding:var(--space-4);display:flex;flex-direction:column;gap:16px}
 .row{display:flex;flex-direction:column;gap:3px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#obs .bb{gap:48px}
 .bh .hint{font:400 14px/1.4 var(--font);text-transform:uppercase;letter-spacing:.04em}
 .row.ex{gap:0}
 .row.ex .lb{margin-bottom:6px}
@@ -126,7 +127,7 @@ details summary:hover{color:var(--red)}
 </header>
 <main>
   <section class="col" aria-label="Obsah">
-    <div class="box">
+    <div class="box" id="obs">
       <div class="bh"><span>OBSAH</span></div>
       <div class="bb">
         <div class="g2">
@@ -192,7 +193,7 @@ details summary:hover{color:var(--red)}
 <script>
 (function(){
 'use strict';
-const CFG={VERSION:'v0.8 2026-12-06',
+const CFG={MAIL_ALIASES:{'silvia.habartova':'silvie.habartova'},VERSION:'v0.8 2026-12-06',
   ICON_BASE:'https://raw.githubusercontent.com/kws-com/com-design.md/main/pngs/',                       /* např. 'https://courtofmoravia.com/podpis/' (s lomítkem na konci) */
   WEB_URL:'https://courtofmoravia.com',
   WEB_LABEL:'courtofmoravia.com',
@@ -238,7 +239,9 @@ function normLi(v){
 }
 function autoMail(n){
   const w=n.trim().split(/\s+/).map(x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9-]/g,'')).filter(Boolean);
-  return w.length>1?w[0]+'.'+w[w.length-1]+'@'+CFG.MAIL_DOMAIN:'';
+  if(w.length<2)return '';
+  const lp=w[0]+'.'+w[w.length-1];
+  return (CFG.MAIL_ALIASES[lp]||lp)+'@'+CFG.MAIL_DOMAIN;
 }
 const emailOk=v=>/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(v);
 function safeHref(h){
