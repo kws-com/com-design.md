@@ -100,6 +100,11 @@ a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 .sig{display:block;width:648px;max-width:none;background:#fff}
 .steps{margin:0;padding:0 0 0 2.5ch;display:flex;flex-direction:column;gap:3px;list-style:decimal outside;font:400 16px/1.4 var(--fb);text-transform:none;letter-spacing:0;color:var(--grey-l)}
 .steps b{font-weight:700;color:var(--white)}
+.steps a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.steps a:hover{color:var(--red-d)}
+#gd{transition:var(--ease)}
+#gd:hover>summary,#gd:hover>.bb{border-color:var(--red)}
+a.btn{display:inline-block;text-decoration:none;align-self:flex-start}
 .steps li::marker{color:var(--grey);font-family:var(--font);font-size:14px}
 details summary{cursor:pointer;color:var(--grey);font-size:14px;letter-spacing:.04em;padding:4px 0;transition:var(--ease)}
 details summary:hover{color:var(--red)}
@@ -167,6 +172,7 @@ details summary:hover{color:var(--red)}
 
   <section class="col" aria-label="Náhled a výstup">
     <div class="col" id="variants"></div>
+    <div class="btns"><a class="btn" id="gmail" href="https://mail.google.com/a/courtofmoravia.com/#settings/general" target="_blank" rel="noopener noreferrer">GMAIL NASTAVENÍ ↗</a></div>
 
   </section>
 </main>
@@ -381,7 +387,7 @@ async function copyRich(v){
 /* ---------- návody ---------- */
 const GUIDE=[
  'Klikni na **Zkopírovat podpis** u **První e-mail**.',
- 'Jdi na **Gmail** → vpravo nahoře klikni na ozubené kolo → záložka **Obecné** → scrollni do sekce **Podpis**.',
+ 'Kliknutím [sem↗](https://mail.google.com/a/courtofmoravia.com/#settings/general) se dostaneš do nastavení, scrollni do sekce **Podpis**.',
  'Klikni na **Vytvořit nový**.',
  'Pojmenuj ho např. „CoM první e-mail“.',
  'Klikni do pole podpisu a vlož.',
@@ -393,7 +399,12 @@ const GUIDE=[
 function renderGuide(){
   const g=$('#guide');if(g.firstChild)return;
   const ol=document.createElement('ol');ol.className='steps';
-  GUIDE.forEach(t=>{const li=document.createElement('li');t.split('**').forEach((x,n)=>{if(!x)return;if(n%2){const b=document.createElement('b');b.textContent=x;li.append(b)}else li.append(x)});ol.append(li)});
+  GUIDE.forEach(t=>{const li=document.createElement('li');t.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).forEach(x=>{
+    if(!x)return;let m;
+    if(m=x.match(/^\*\*(.+)\*\*$/)){const b=document.createElement('b');b.textContent=m[1];li.append(b)}
+    else if(m=x.match(/^\[(.+)\]\((.+)\)$/)){const a=document.createElement('a');a.textContent=m[1];a.href=m[2];a.target='_blank';a.rel='noopener noreferrer';li.append(a)}
+    else li.append(x)});
+  ol.append(li)});
   g.append(ol);
 }
 
