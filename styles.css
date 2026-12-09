@@ -11,7 +11,9 @@
 
 --color-red-d: #910606;
 --color-red-d-40: rgba(145, 6, 6, 0.40);
---color-red: #EB3535;
+--color-red-40: rgba(223, 23, 23, 0.40);
+--color-focus: #9EC4FA;
+--color-red: #DF1717;
 
 /* Typography */
 --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -42,7 +44,7 @@
 /* Sizes (8px scale) */
 --cell-size: 4rem;
 --mark-size: 2rem;
---rail-size: round(calc(var(--mark-size) * 2 / 3), 0.5rem);
+--rail-size: calc(var(--mark-size) - 0.5rem); /* rails (horizontal + side) are always 8px smaller than a corner icon */
 
 /* Blur */
 --blur-m: 1.25rem;
@@ -430,14 +432,25 @@ display: none;
 MAIN CONTAINER & ACCORDION SECTIONS
 ========================================================================== */
 
-#bg-shader-canvas {
+/* Background: frozen first frame of the landing shader (scrolled state, monochrome)
+   + the same noise/tint layer as the scrolled landing page. No WebGL at runtime. */
+.bg-frame {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
   pointer-events: none;
-  filter: blur(28px) grayscale(100%) brightness(0.5);
+  background: url('bg-frame.webp') center / cover no-repeat;
+}
+
+.bg-noise-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0.3);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
 }
 
 .page-main {
@@ -642,13 +655,17 @@ text-decoration: none;
 border-radius: var(--radius-none) !important;
 }
 
-/* Toggle (square state control): on = red fill, black-d icon */
+/* Toggle (square state control): off = red frame + red icon + red 40% fill; on = red fill, black-d icon */
 .btn--toggle {
 width: 2.5rem;
 height: 2.5rem;
 padding: 0;
-background-color: transparent;
+background-color: var(--color-red-40);
 border-color: var(--color-red);
+color: var(--color-red);
+}
+.btn--toggle:hover:not(.is-on):not(:disabled) {
+background-color: var(--color-red-40);
 color: var(--color-red);
 }
 .btn--toggle.is-on,
@@ -1860,4 +1877,28 @@ transform: translateY(8px);
 .toast.is-visible {
 opacity: 1;
 transform: translateY(0);
+}
+
+
+/* ==========================================================================
+FOCUS RING: #9EC4FA, 2px, offset 2px, always square
+========================================================================== */
+:focus-visible {
+outline: 2px solid var(--color-focus);
+outline-offset: 2px;
+}
+.btn:not(.btn--square) {
+position: relative;
+}
+/* pill buttons: outline would follow the radius, so the square ring is drawn by ::after */
+.btn:not(.btn--square):focus-visible {
+outline: none;
+}
+.btn:not(.btn--square):focus-visible::after {
+content: '' !important;
+position: absolute;
+inset: -6px;
+border: 2px solid var(--color-focus);
+border-radius: 0;
+pointer-events: none;
 }

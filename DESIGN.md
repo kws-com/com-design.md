@@ -1,25 +1,25 @@
 # DESIGN.md — Court of Moravia
 > **Version:** v0.9 · **Snapshot Date:** 9 Dec 2026
- 
+
 ---
- 
+
 ## 0. Online Tools
- 
+
 Internal web tools built on this design system. Both are in this repository:
- 
+
 <a class="btn" href="/signature">/signature</a> <a class="btn" href="/business-card">/business-card</a>
- 
+
 * `/signature` — e-mail signature builder for colleagues.
 * `/business-card` — digital business cards (internal proof of concept).
- 
+
 ---
- 
+
 ## 1. Core Design Principles & Rules
- 
+
 When generating UI, web pages, or digital assets for **Court of Moravia (COM)**, strictly follow these rules (for slide deck layouts, see the separate `com-decks.md` specification):
- 
+
 1. **01 NEAR-BLACK CANVAS & WEB BLUR SURFACES:** `--color-black` (`#121212`) is the darkest background and the primary canvas. Nothing is ever placed on `--color-black-d` (`#000000`); it is a foreground colour (see rule 02). In static exports, surfaces remain solid `--color-black`. On live web interfaces, translucent containers (`topbar`, `bottombar`, `SBOX`, `VERBOX`, `HORBOX`, cards, accordions) use `background: var(--blur-bg)` (`rgba(18, 18, 18, 0.5)`) paired with `backdrop-filter: blur(var(--blur-m))` (`1.25rem` / `20px`). Never use backdrop blur when generating PDFs or static posts.
-2. **02 STRICT MONOCHROME + RED ACCENT SYSTEM:** Production systems use strictly Black (`#000000`, `#121212`, `#1F1F1F`), White (`#FFFFFF`), Grey (`#EBE7E0`, `#808080`, `#424242`), and the Red accent family (`#EB3535`, `#910606`). No yellow, orange, or green—ever, including status and error states.
+2. **02 STRICT MONOCHROME + RED ACCENT SYSTEM:** Production systems use strictly Black (`#000000`, `#121212`, `#1F1F1F`), White (`#FFFFFF`), Grey (`#EBE7E0`, `#808080`, `#424242`), and the Red accent family (`#DF1717`, `#910606`). No yellow, orange, or green—ever, including status and error states.
    * **Black roles:**
      * `--color-black-d` (`#000000`) is used **only** as the foreground (text/icon) colour on filled buttons. It is used elsewhere only in rare, deliberate exceptions and **never** as a background.
      * `--color-black` (`#121212`) is the darkest background and the canvas.
@@ -29,9 +29,10 @@ When generating UI, web pages, or digital assets for **Court of Moravia (COM)**,
      * `--color-black-l` (`#1F1F1F`): topbar and bottombar rules, corner-cell lines.
    * **Interactive Elements:** Buttons, links, active controls, and keyword highlights use `--color-red`.
    * **Error States:** Error messages and the underline of an invalid field use `--color-red`.
-   * **Exception (e-mail signature content only):** The content of the e-mail signature uses red `#CF1717`, because the spec red does not reach AA on the white background of an e-mail. This is a deliberate exception and applies to nothing else.
+   * **Red usage (it is the only red; there is no lighter variant):** `--color-red` is 3.8:1 on `--color-black`, so it is an accent and not a reading colour. Use it for large text (`24px`+, or `18.66px`+ Bold), for UI components and graphics (3:1 is enough), and for short interactive labels. Links always carry the underline and `↗` as a cue that does not depend on colour. Never set long body-size text in red.
+   * **Exception (e-mail signature content only):** The content of the e-mail signature uses red `#CF1717`, because it reads better on the white background of an e-mail (5.5:1 against 4.9:1 for the spec red). This is a deliberate exception and applies to nothing else.
 3. **03 STRICT TEXT COLOR ROLES:**
-   * **Headings (`h1`–`h6`):** Always pure white (`--color-white`, `#FFFFFF`), with optional inline highlight spans of **2–4 key words** emphasized in Red (`--color-red`, `#EB3535`).
+   * **Headings (`h1`–`h6`):** Always pure white (`--color-white`, `#FFFFFF`), with optional inline highlight spans of **2–4 key words** emphasized in Red (`--color-red`, `#DF1717`).
    * **Body Text (`body`):** Always `--color-grey-l` (`#EBE7E0`) with `max-width: 66ch`. Bold passages inside body text are `--color-white`.
    * **Secondary Labels / Eyebrows / Microtype:** `--color-grey` (`#808080`) or `--color-grey-l` (`#EBE7E0`).
 4. **04 TYPOGRAPHY ROLES, SELF-HOSTED FONTS & MEASURE:** `Geist` is used for `h1` display titles, `body` text, the text of ordered lists, and the bottom label of two-part CTA buttons. `Geist Mono` is used for everything else (`h2`–`h6`, box headers, navigation, UI buttons, and the numerals of ordered lists). All text outside `body` copy and ordered-list text uses `text-transform: uppercase`. Body paragraphs must never exceed `max-width: 66ch`.
@@ -49,11 +50,11 @@ When generating UI, web pages, or digital assets for **Court of Moravia (COM)**,
    * **Interactive Buttons & Directional Controls:** Interactive action buttons and small directional controls are **pill** by default (`border-radius: 999px`, `--radius-pill`) so they read immediately as clickable controls and contrast clearly against sharp `0px` passive containers. A **square** variant (`0px`) exists and is used only where a brief or component explicitly says so (see Buttons).
    * **Export Format:** Client-facing presentations and documents must **always** be exported and delivered as **PDF**—never as `.pptx` or `.docx`.
 7. **07 FUNCTIONAL MINIMALISM:** Zero decorative "tech larp" or terminal cosplay—never use `//`, `/`, or bracketed flavor text as inline dividers. Minimize eyebrow text (`h5` section numbers) to an absolute minimum.
- 
+
 ---
- 
+
 ## 2. Design Tokens
- 
+
 ### Colors
 | Token | Value | Role / Usage |
 | :--- | :--- | :--- |
@@ -66,8 +67,10 @@ When generating UI, web pages, or digital assets for **Court of Moravia (COM)**,
 | `--color-white` | `#FFFFFF` | `h1`–`h6` headers (with optional 2–4 word `--color-red` highlights), bold text inside body copy, input text, and main button fill |
 | `--color-red-d` | `#910606` | Dark accent border and (via `--color-red-d-40`) hover tint |
 | `--color-red-d-40` | `rgba(145, 6, 6, 0.40)` | Translucent hover surface tint for links, interactive rows, cards, and accordions |
-| `--color-red` | `#EB3535` | Primary interactive accent, links, secondary buttons, errors, and keyword highlights. Reaches AA (4.5:1) on `--color-black` |
- 
+| `--color-red-40` | `rgba(223, 23, 23, 0.40)` | Fill of the toggle's off state |
+| `--color-focus` | `#9EC4FA` | Focus ring, the only non-monochrome / non-red colour; used for nothing else |
+| `--color-red` | `#DF1717` | Primary interactive accent, links, secondary buttons, errors, and keyword highlights. 3.8:1 on `--color-black` (see the Red usage rule) |
+
 ### Typography
 | Token | Value | Role / Usage |
 | :--- | :--- | :--- |
@@ -81,10 +84,10 @@ When generating UI, web pages, or digital assets for **Court of Moravia (COM)**,
 | `--font-size-h6` | `clamp(1.125rem, 1.25vw, 1.5rem)` | Subheadings and navigation lists (`18px` → `24px`, `Geist Mono` Light, `130%` line-height) |
 | `--font-size-body` | `clamp(1rem, 1.25vw, 1.5rem)` | Primary reading copy (`16px` → `24px`, `Geist` Regular, `130%` line-height) |
 | `--font-size-micro` | `0.875rem` | Micro labels, navigation, buttons, status badge, version label, and metadata (`14px`, `Geist Mono` Regular, `+4%` tracking) |
- 
+
 ### Spacing (8px Fluid Grid)
 All fluid values are wrapped in `round(…, 0.5rem)` so they always resolve to a multiple of `8px`.
- 
+
 | Token | Value | Role / Usage |
 | :--- | :--- | :--- |
 | `--space-1` | `0.5rem` | `8px` — Base grid increment, small icon-to-label gap |
@@ -98,14 +101,14 @@ All fluid values are wrapped in `round(…, 0.5rem)` so they always resolve to a
 | `--space-9` | `round(clamp(2rem, 4.5vw, 4.5rem), 0.5rem)` | `32px` → `72px` — Horizontal inner padding inside `HORBOX` |
 | `--space-11` | `round(clamp(1.5rem, 5.5vw, 5.5rem), 0.5rem)` | `24px` → `88px` — Section description horizontal inset |
 | `--space-12` | `round(clamp(3rem, 6vw, 6rem), 0.5rem)` | `48px` → `96px` — Outer container and major section padding |
- 
+
 ### Sizes (on the 8px scale)
 | Token | Value | Role / Usage |
 | :--- | :--- | :--- |
 | `--cell-size` | `4rem` | `64px` — Corner cell and minimum height of topbar/bottombar (border included) |
 | `--mark-size` | `2rem` | `32px` — Corner icon size |
-| `--rail-size` | `round(calc(var(--mark-size) * 2 / 3), 0.5rem)` | `24px` — Height of every barcode/PDF417 rail: one third smaller than a corner icon, snapped to the 8px scale |
- 
+| `--rail-size` | `calc(var(--mark-size) - 0.5rem)` | `24px` — Height of every barcode/PDF417 rail, horizontal and side rails alike: always `8px` smaller than a corner icon |
+
 ### Blur, Border Width & Border Radius
 | Token | Value | Role / Usage |
 | :--- | :--- | :--- |
@@ -114,20 +117,20 @@ All fluid values are wrapped in `round(…, 0.5rem)` so they always resolve to a
 | `--border-width-thin` | `1px` | The only stroke width: borders, dividers, frame rules, everywhere (web, print, decks) |
 | `--radius-none` | `0px` | Mandatory sharp corners for all passive containers, cards, boxes, and frames |
 | `--radius-pill` | `999px` | Default rounding for interactive buttons and circular arrow controls |
- 
+
 ---
- 
+
 ## 3. Shapes & Marks (`./svgs/`)
- 
+
 All vector assets live in `./svgs/` and use `currentColor` so they dynamically inherit `--color-grey-d` (non-interactive) or `--color-red` (interactive). They are organized into 5 groups:
- 
+
 1. **Main:**
    * `./svgs/com-logo-full.svg` — Primary horizontal lockup.
    * `./svgs/com-logo.svg` — Compact `COM` wordmark for headers and corner slots.
 2. **Corners:**
    * Placed in diagonal pairs (`Top-Left + Bottom-Right` and `Top-Right + Bottom-Left`, `--mark-size` × `--mark-size`) inside the `--cell-size` × `--cell-size` corner cells: `com-d4.svg`, `com-d6.svg`, `com-d8.svg`, `com-d10.svg`, `com-d12.svg`, `com-d20.svg`, `com-aztec-a.svg`, `com-aztec-b.svg`, `com-c.svg`, `com-o.svg`, `com-m.svg`, `com-g.svg` (Guild only), `com-logo-alt.svg`.
 3. **Rails:**
-   * **Rule:** every rail is `--rail-size` high (`24px`), i.e. one third smaller than a corner icon (`--mark-size`).
+   * **Rule:** every rail, horizontal and side (lateral) alike, is `--rail-size` high (`24px`): always `8px` smaller than a corner icon (`--mark-size`).
    * Rendered along lateral (`-90deg` left / `+90deg` right) and horizontal perimeter rails: `com-barcode-long.svg` (full-width rail when space permits), `com-barcode-short.svg` (compact rail fallback), `com-pdf417.svg`.
 4. **Controls:**
    * `./svgs/com-arrow-big.svg` — Large directional arrow used exclusively for navigating across major page sections, full-screen steps, or pages.
@@ -136,25 +139,25 @@ All vector assets live in `./svgs/` and use `currentColor` so they dynamically i
 5. **Icons (Rare / Custom Human-Crafted):**
    * `./svgs/com-icon-coffee.svg`, `./svgs/com-icon-crown.svg`, `./svgs/com-icon-gear.svg`, `./svgs/com-icon-tool.svg`.
    * *Rule & Disclaimer:* These icons are vectorized glyphs from the Nerd Font build of `Geist Mono`. Do not bundle the full Geist Mono Nerd Font into repositories—these marks are used rarely and are crafted manually by a human (Kevin).
- 
+
 ---
- 
+
 ## 4. Web UI Components & Viewport Rules
- 
+
 ### Topbar & Bottombar (Web Frame Chrome)
 * Sticky outer bars (`min-height: var(--cell-size)`) with `background: var(--blur-bg)`, `backdrop-filter: blur(var(--blur-m))`, `var(--border-width-thin) solid var(--color-black-l)` inner rules, and corner mark slots.
 * **Version label:** the bottombar carries the document/app version on the right, in the form `v0.9 2026-12-09` (`vMAJOR.MINOR YYYY-MM-DD`), `Geist Mono` `--font-size-micro`, `--color-grey`.
 * **Export Rule:** Backdrop blur (`--blur-m`) is strictly for live web interfaces—never use blur when generating PDFs or static social posts.
- 
+
 ### Status Badge
 * Transient confirmation shown on the right side of the topbar, for example after copying. Text pattern `COPIED: $type` (localised; e.g. `ZKOPÍROVÁNO: PRVNÍ E-MAIL`).
 * `Geist Mono` `--font-size-micro` (`14px`), `background: transparent`, `color: var(--color-grey)`, `border: var(--border-width-thin) solid var(--color-grey)`, `0px` radius (it is passive, not a button).
 * Disappears by itself after a few seconds.
- 
+
 ### Links (`<a>`)
 * **Default:** `color: var(--color-red); text-decoration: underline;` with `::after { content: "↗"; }` directly attached to the link text to clearly indicate clickability. The arrow is always generated by `::after`, never typed as a character in the text.
 * **Hover (ANSI invert, like a terminal selection):** `color: var(--color-red); background: var(--color-red-d-40);` with no extra padding, so the highlight hugs the text and the `↗` exactly. No `line-through`.
- 
+
 ### Buttons
 * **Shape:** two shapes share every colour and state below.
   * **Pill (default):** `border-radius: var(--radius-pill)`. Used everywhere unless a brief or component says otherwise.
@@ -166,65 +169,73 @@ All vector assets live in `./svgs/` and use `currentColor` so they dynamically i
 * **Alt / Secondary Button:**
   * Default: `background-color: var(--color-red); border: var(--border-width-thin) solid var(--color-red); color: var(--color-black-d);`
   * Hover: `background-color: var(--color-black); border-color: var(--color-red); color: var(--color-red);`
-* **Toggle (square, state control):** on = `background: var(--color-red)` with a `--color-black-d` icon.
+* **Toggle (square, state control):**
+  * Off: `background: var(--color-red-40); border: var(--border-width-thin) solid var(--color-red); color: var(--color-red);`
+  * On: `background: var(--color-red); border-color: var(--color-red); color: var(--color-black-d);`
 * **Disabled (all buttons, both shapes):** `background-color: var(--color-black-l); color: var(--color-grey); border-color: var(--color-black-l)` (the border takes the background colour, so no frame is visible); `cursor: not-allowed`; no hover effect. It must never look like decoration.
- 
+
+### Focus Ring
+* **All interactive elements** (links, buttons, toggles, inputs, accordion heads, dots): `:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }`. Never removed without a replacement.
+* **Always square.** On rounded elements (pill buttons, dots) `outline` would follow the radius, so the ring is drawn by a `::after` with `inset: -6px; border: 2px solid var(--color-focus); border-radius: 0;`.
+* Shown for keyboard focus only (`:focus-visible`), not for mouse clicks.
+
 ### Boxes: SBOX, VERBOX, HORBOX
 All three share one surface: `0px` corners, `border: var(--border-width-thin) solid var(--color-grey-d)`, `background: var(--blur-bg)` + `backdrop-filter: blur(var(--blur-m))` on the web (solid `--color-black` in static/PDF), header text `--color-white`, body text `--color-grey-l` (`max-width: 66ch`). Each is a **tab** (the header) sitting on a **body**. The tab never stretches: it **hugs** its content (`width: fit-content`) and has `border-bottom: none`, so it joins the body's top edge. Only the body is full width.
- 
+
 * **SBOX** — a box with a hug-content header and one text body.
   * *Compact* (short statements, with a category icon): tab padding `var(--space-2)`, icon `16px` + `--space-1` gap + label in `Geist Mono` Regular `16px`; body padding `var(--space-4)`.
   * *Spacious* (longer text, no icon): tab padding `var(--space-3) var(--space-5)`, label in `h6` style; body padding `var(--space-6)`.
 * **VERBOX** — a vertical box: tab in `h5` style (`var(--space-3) var(--space-5)` padding), body holds a **vertical stack** of items with `gap: var(--space-3)` and padding `var(--space-4) var(--space-5)`. Each item is a sub-heading (`h6` style, `--color-white`) above body text, separated by `--space-1`.
 * **HORBOX** — a VERBOX laid out **horizontally**: the same tab and the same items, but the body is a row of equal columns (`display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr))`), `column-gap: var(--space-7)`, padding `var(--space-6) var(--space-9)`. At `<= 960px` it collapses into a VERBOX.
 * A box with a hug-content header is an `SBOX`, not a new component.
- 
+
 ### Ordered Lists (`ol`, step lists)
 * Item text: `Geist` Regular, `16px / 24px`, `--color-grey-l`. Emphasized phrases: `Geist` Bold (`700`), `--color-white`.
 * Numerals: `Geist Mono`, `--font-size-micro` (`14px`), `--color-grey`.
 * No gap between items. Only `h6` and navigation lists are set in `Geist Mono`; ordered lists are not.
- 
+
 ### Accordion
 Sharp `0px` items stacked vertically (`gap: var(--space-2)`) on `var(--blur-bg)` + `blur(var(--blur-m))` with `var(--border-width-thin) solid var(--color-grey-d)`. Title is uppercase in `var(--color-red)`. **Which variant to use depends on the content:**
- 
+
 * **Radio accordion** — for accordions *inside a section* whose content is short (1–3 paragraphs of text).
 * **Arrow accordion** — for accordions that are *self-contained blocks* with more content (several boxes or elements inside).
- 
+
 | State | **Radio accordion** | **Arrow accordion** |
 | :--- | :--- | :--- |
 | Layout | Indicator `com-radio.svg` leads the row, on the left | Indicator `↓` / `↑` (`Geist Mono` text) is **right-aligned**; the title has a right padding of at least `var(--space-5)` so text never runs into the arrow |
 | Collapsed | `com-radio.svg`, title in `--color-red` | `↓`, title in `--color-red` |
 | Hover | Border → `--color-red-d`, background tint `--color-red-d-40`, radio → `--color-red-d`, title stays `--color-red` | Border of the **header only** → `--color-red` (including the top edge of the body, which is the header's bottom edge); the border of the body stays unchanged |
 | Expanded | Border → `--color-red`, radio swaps to `com-radio-active.svg` in `--color-red`, reveals `body` copy (`max-width: 66ch`) | Indicator becomes `↑`, border → `--color-red`, reveals the content |
- 
+
 * In the arrow variant, the header and the body transition with the same duration (`.15s ease-in-out`), otherwise a delay is visible at the shared edge.
- 
+
 ### Quote Carousel
 * Centered `body` quote copy flanked by transparent directional buttons housing `com-arrow-small.svg` (`var(--color-red)`, hover `var(--color-red-d)`, rotated `180deg` on the left).
 * Bottom position indicator uses circular `8px` dots (`var(--color-grey-d)`, hover `var(--color-red-d)`) with the active slide stretched into a `24px` pill (`var(--color-red)`).
- 
+
 ### Team Card
 * Two-column border-joined card (`0px` radius, `var(--border-width-thin) solid var(--color-grey-d)`): square `1:1` portrait on the left, `Geist Mono` name and `Geist` bio on the right.
 * **Photography Filter Rule:** Team portraits are always rendered in high-contrast black & white via CSS: `filter: grayscale(100%) contrast(1.25);`.
- 
+
 ### Client Logos
 * Always monochrome SVG vectors colored in `var(--color-grey)` (`#808080`) with uniform optical height (`40px`) and `var(--color-white)` on hover.
- 
+
 ### Minimal Form
 * Transparent input fields with no enclosing box. Text `var(--color-white)`, placeholder `var(--color-grey-d)`, only a bottom border (`border-bottom: var(--border-width-thin) solid var(--color-grey-d)`), transitioning to `var(--color-red)` on `:focus`, paired with a submit button (pill by default).
 * **Error:** the message and the underline of the invalid field are `var(--color-red)`. No other colour is used for errors.
- 
-### Ambient Shader & Footer Curtain (Experimental — Web Only)
-* **Status:** Experimental background layer for web properties only.
-* **States:** Full-color animated 3D geometry on the opening Hero section; transitions to desaturated grayscale & darkened (`grayscale(100%) brightness(0.45)`) once the user scrolls into content sections.
+
+### Ambient Shader & Footer Curtain (Web Only)
+* **Frozen first frame, no WebGL at runtime.** Pages that are not the landing hero show the background shader as a single still frame, rendered once from the landing-page shader (`com-landing-page`): captured about 1 second after the shader's fade-in (an earlier capture was black), monochrome scrolled state (`heroMix = 0`), blur `32px`, contrast `1.1`. The result is the asset `bg-frame.webp` (`960 × 540`, lossless, about 42 KB), stretched with `background-size: cover` on a fixed layer behind the content. Nothing is animated and no GPU is used.
+* **Noise layer on top (same as the scrolled landing page):** a fixed layer with `background-color: rgba(0, 0, 0, 0.3)` and a `256px` tiled SVG fractal-noise texture (`baseFrequency 0.85`, `3` octaves, `opacity 0.14`).
+* **Landing hero only:** the live animated shader with colour (`heroMix = 1`, blur `48px`) stays exclusive to the landing page hero, where it turns monochrome (`heroMix = 0`, blur `32px`) after the first scroll.
 * **Footer Darkening:** The final section of a web page applies a dark bottom gradient curtain (`linear-gradient(to top, #121212 0%, rgba(18,18,18,0.92) 40%, transparent 100%)`) so team cards, client logos, and legal info remain crisp and legible.
- 
+
 ### Scroll Behavior
 * **Locked (Section-Snap) Scroll:** Used exclusively on sales-focused **landing pages** where pacing a concise narrative is the goal.
 * **Unlocked (Natural) Scroll:** Used on content-heavy web properties (documentation, articles, design system reference) and **always enforced on viewports `<= 960px`**.
- 
+
 ---
- 
+
 ## 5. Strict Anti-Patterns (Do NOT Generate)
 * **No rounded passive containers:** Never apply `border-radius` to cards, `SBOX`/`VERBOX`/`HORBOX` blocks, accordions, team cards, status badges, or frames (`0px` only; rounding is reserved strictly for interactive buttons and circular icon controls).
 * **No multi-color rainbows:** Never introduce blue, green, yellow, orange, or violet accents—stick strictly to Black, White, Greys, and the Red accent family. Errors are red.
@@ -234,34 +245,37 @@ Sharp `0px` items stacked vertically (`gap: var(--space-2)`) on `var(--blur-bg)`
 * **No off-brand fonts:** Never substitute `Geist` or `Geist Mono` with Inter, Roboto, serif, or script fonts.
 * **No blur in static exports:** Never use `backdrop-filter: blur()` in PDF decks or static social graphics.
 * **No tech cosplay:** Never use `//` or similar decoration-only patterns between words or at the start of sections.
- 
+
 ---
- 
+
 ## 6. Open Decisions (v0.9)
-* **`com-decks.md`** has not been reviewed against the new `--color-black` (`#121212`) canvas, the `#EB3535` red, and the `1px` stroke rule; it may still assume `#000000`, `#DF1717`, and `2px` frames.
-* **Red on hover tint.** `--color-red` on `--color-red-d-40` is 3.9:1 (see section 7). It is the one remaining pair below AA for body-size text; a lighter red is not an accepted fix.
- 
+* **`com-decks.md`** has not been reviewed against the new `--color-black` (`#121212`) canvas and the `1px` stroke rule; it may still assume `#000000` and `2px` frames.
+* **Red contrast.** `--color-red` (`#DF1717`) is 3.8:1 on `--color-black`. It stays the only red; its use is constrained by the Red usage rule (section 1) instead of changing the colour. A lighter red variant is not accepted.
+* **Background tone.** The frozen background frame plus noise layer averages about `#0E0E0E`, slightly darker than the `--color-black` (`#121212`) canvas token, because it reproduces the scrolled landing page exactly.
+
 ---
- 
+
 ## 7. Contrast Reference (WCAG 2.x, computed)
-Ratios on `--color-black` (`#121212`) unless noted. AA = 4.5:1 text (3:1 large text and UI components), AAA = 7:1 text (4.5:1 large text).
- 
+Ratios on `--color-black` (`#121212`) unless noted. AA = 4.5:1 text (3:1 large text and UI components), AAA = 7:1 text (4.5:1 large text). Large text = `24px`+, or `18.66px`+ Bold.
+
 | Pair | Ratio | Result |
 | :--- | :--- | :--- |
 | `--color-white` | 18.7 | AA, AAA |
 | `--color-grey-l` | 15.2 | AA, AAA |
-| `--color-red` (`#EB3535`) | 4.5 | AA, not AAA |
 | `--color-grey` | 4.7 | AA, not AAA |
 | `--color-grey` on `--color-black-l` (disabled button) | 4.2 | large AA only (disabled controls are exempt) |
-| `--color-red` on `--color-black-l` | 4.0 | large text and UI only |
-| `--color-red` on hover tint (`--color-red-d-40`) | 3.9 | large text and UI only |
-| `--color-black-d` on `--color-red` (alt button) | 5.1 | AA |
+| `--color-red` (`#DF1717`) | 3.8 | large text and UI only, **not AA for body-size text** |
+| `--color-red` on `--color-black-l` | 3.4 | large text and UI only |
+| `--color-red` on hover tint (`--color-red-d-40`) | 3.3 | large text and UI only |
+| `--color-black-d` on `--color-red` (alt button) | 4.3 | large AA only; 14px Bold labels are 0.2 short of 4.5 |
 | `--color-black-d` on `--color-white` (primary button) | 21.0 | AA, AAA |
 | `--color-grey-d` (placeholder, frames, decor) | 1.9 | fails; decorative or non-essential use only |
 | `--color-red-d` (border, tint) | 2.0 | fails; decorative or non-essential use only |
+| `--color-red` on toggle off fill (`--color-red-40`, ≈ `#641414`) | 2.6 | fails 3:1; the off icon relies on its red frame and glyph shape, so the toggle must also expose `aria-pressed` |
+| `--color-focus` (`#9EC4FA`) | 10.5 | AA, AAA (UI 3:1) |
 | `--color-black-l` lines | 1.1 | decorative frames only |
-| `#CF1717` on white (e-mail signature) | 5.5 | AA (the spec red is 4.1 on white, hence the exception) |
- 
+| `#CF1717` on white (e-mail signature) | 5.5 | AA (the spec red is 4.9 on white) |
+
 ---
- 
+
 v0.9 2026-12-09
