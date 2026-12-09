@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DESIGN.MD — Court of Moravia</title>
+  <title>DESIGN.MD v0.9 — Court of Moravia</title>
   <meta name="description" content="Design system tokens, brand marks, UI components, and LLM specification for Court of Moravia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@200;300;400;500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@200;300;400;500;700&family=Geist:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,6 +19,8 @@
 
     <div class="chrome-center chrome-center--top">
       <nav class="nav-links" aria-label="Primary sections">
+        <a href="#tools" data-open-accordion="tools">TOOLS</a>
+        <span class="nav-sep">|</span>
         <a href="#palette" data-open-accordion="palette">PALETTE</a>
         <span class="nav-sep">|</span>
         <a href="#typography" data-open-accordion="typography">TYPOGRAPHY</a>
@@ -70,6 +72,26 @@
         </div>
       </section>
 
+      <!-- 0. ONLINE TOOLS -->
+      <section id="tools" class="section is-open">
+        <button type="button" class="accordion-trigger" aria-expanded="true">
+          <span class="section-eyebrow">0</span>
+          <h2 class="section-title">Online <span class="kw-red">Tools</span><span class="arrow-glyph" aria-hidden="true">↗</span></h2>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="section-desc-wrap">
+            <p class="section-desc">
+              Internal web tools built on this design system: the e-mail signature builder and digital business cards.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="/signature">/signature</a>
+            <a class="btn" href="/business-card">/business-card</a>
+          </div>
+        </div>
+      </section>
+
       <!-- 1. COLOR SYSTEM -->
       <section id="palette" class="section">
         <button type="button" class="accordion-trigger" aria-expanded="false">
@@ -97,7 +119,7 @@
         <div class="accordion-panel">
           <div class="section-desc-wrap">
             <p class="section-desc">
-              Rendered at 1:1 scale. Headings h1–h6 are White (--color-white) (#FFFFFF) with optional 2–4 word highlights in Red (--color-red) (#DF1717). Body text is always Grey-L (--color-grey-l) (#EBE7E0) capped at 66ch.
+              Rendered at 1:1 scale. Headings h1–h6 are White (--color-white) (#FFFFFF) with optional 2–4 word highlights in Red (--color-red) (#EB3535). Body text is always Grey-L (--color-grey-l) (#EBE7E0) capped at 66ch.
             </p>
             <div class="section-actions">
               <button type="button" class="btn" id="download-all-fonts-typo">Stáhnout fonty</button>
@@ -118,7 +140,7 @@
         <div class="accordion-panel">
           <div class="section-desc-wrap">
             <p class="section-desc">
-              Loaded directly from <code>./svgs/</code> and organized by function. Non-interactive shapes render in Grey-D (--color-grey-d) (#424242); interactive controls render in Red (--color-red) (#DF1717). Click any mark to copy its SVG XML.
+              Loaded directly from <code>./svgs/</code> and organized by function. Non-interactive shapes render in Grey-D (--color-grey-d) (#424242); interactive controls render in Red (--color-red) (#EB3535). Click any mark to copy its SVG XML.
             </p>
           </div>
 
@@ -133,7 +155,7 @@
           <div class="shapes-subsection">
             <div class="shapes-subhead">
               <h3>Corners</h3>
-              <p>Placed in diagonal pairs in the four corner slots of the perimeter frame (<code>30px</code> height).</p>
+              <p>Placed in diagonal pairs in the four corner slots of the perimeter frame (<code>--mark-size</code>, <code>32px</code>).</p>
             </div>
             <div class="marks-grid" id="shapes-corners"></div>
           </div>
@@ -141,7 +163,7 @@
           <div class="shapes-subsection">
             <div class="shapes-subhead">
               <h3>Rails</h3>
-              <p>Perimeter barcode elements rendered at <code>37px</code> height. <code>barcode-long</code> spans full width when space permits; <code>barcode-short</code> and <code>pdf417</code> split compact rails.</p>
+              <p>Perimeter barcode elements rendered at <code>--rail-size</code> (<code>24px</code>), one third smaller than a corner icon. <code>barcode-long</code> spans full width when space permits; <code>barcode-short</code> and <code>pdf417</code> split compact rails.</p>
             </div>
             <div class="rails-layout-grid" id="shapes-rails"></div>
           </div>
@@ -149,7 +171,7 @@
           <div class="shapes-subsection">
             <div class="shapes-subhead">
               <h3>Controls</h3>
-              <p><code>arrow-big</code> navigates large sections and pages; <code>arrow-small</code> rotates as needed for intra-component controls; <code>radio</code> tracks progress (hover changes color only).</p>
+              <p><code>arrow-big</code> navigates large sections and pages; <code>arrow-small</code> rotates as needed for intra-component controls; <code>radio</code> tracks progress and is the indicator of the radio accordion (hover changes color only).</p>
             </div>
             <div class="marks-grid" id="shapes-controls"></div>
           </div>
@@ -177,7 +199,7 @@
         <div class="accordion-panel">
           <div class="section-desc-wrap">
             <p class="section-desc">
-              Web UI swatches: passive containers remain sharp (<code>0px</code>) with <code>--blur-bg</code> and <code>blur(--blur-m)</code>, while interactive buttons and directional arrow controls use pill rounding (<code>999px</code>) so they look clickable at first glance.
+              Web UI swatches: passive containers remain sharp (<code>0px</code>) with <code>--blur-bg</code> and <code>blur(--blur-m)</code>, while interactive buttons and directional arrow controls are pill-rounded (<code>999px</code>) by default so they look clickable at first glance. A square (<code>0px</code>) button variant exists for places that explicitly ask for it.
             </p>
           </div>
 
@@ -187,7 +209,7 @@
           <div class="ui-unit">
             <div class="ui-unit-head">
               <h3 class="ui-unit-title">Topbar &amp; Bottombar</h3>
-              <p class="ui-unit-note">Web only: --blur-bg + blur(--blur-m) + 1px grey-d border + corner slots (never use blur in PDF or posts)</p>
+              <p class="ui-unit-note">Web only: --blur-bg + blur(--blur-m) + 1px black-l rules + corner slots · status badge (topbar, right) · version label (bottombar, right) · never use blur in PDF or posts</p>
             </div>
 
             <div class="chrome-swatches-col">
@@ -206,6 +228,7 @@
                       <span class="nav-sep">|</span>
                       <a href="#ui" onclick="return false;">ITEM3</a>
                     </nav>
+                    <span class="status-badge">ZKOPÍROVÁNO: PRVNÍ E-MAIL</span>
                   </div>
                   <div class="chrome-end chrome-end--tr">
                     <div class="corner-svg-slot" id="demo-chrome-tr"></div>
@@ -221,6 +244,7 @@
                   </div>
                   <div class="chrome-center chrome-center--bottom">
                     <div class="footer-edge-slot footer-edge-slot--barcode" id="demo-chrome-barcode"></div>
+                    <span class="version-label">v0.9 2026-12-09</span>
                   </div>
                   <div class="chrome-end chrome-end--br">
                     <div class="corner-svg-slot" id="demo-chrome-br"></div>
@@ -230,110 +254,198 @@
             </div>
           </div>
 
-            <!-- Links, Main Button & Alt Button (2-Column Swatch Rows) -->
+            <!-- Links & Buttons -->
             <div class="ui-unit">
               <div class="ui-unit-head">
                 <h3 class="ui-unit-title">Links &amp; Buttons</h3>
-                <p class="ui-unit-note">Default vs. Hover swatches</p>
+                <p class="ui-unit-note">Default vs. Hover · pill is the default shape, square only where specified · labels Geist Mono Bold 700</p>
               </div>
               <div class="control-swatches-stack">
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
-                    <div class="control-swatch-preview">
-                      <a href="#ui" onclick="return false;">Případová studie</a>
-                    </div>
-                    <div class="control-swatch-meta">
-                      <span>&lt;a&gt; Link · Default</span>
-                      <span>--color-red + underline + ↗</span>
-                    </div>
+                    <div class="control-swatch-preview"><a href="#ui" onclick="return false;">Případová studie</a></div>
+                    <div class="control-swatch-meta"><span>&lt;a&gt; Link · Default</span><span>--color-red + underline + ↗</span></div>
                   </div>
                   <div class="control-swatch">
-                    <div class="control-swatch-preview">
-                      <a href="#ui" class="preview-link-hover" onclick="return false;">Případová studie</a>
-                    </div>
-                    <div class="control-swatch-meta">
-                      <span>&lt;a&gt; Link · Hover</span>
-                      <span>--color-red-d + line-through</span>
-                    </div>
+                    <div class="control-swatch-preview"><a href="#ui" class="preview-link-hover" onclick="return false;">Případová studie</a></div>
+                    <div class="control-swatch-meta"><span>&lt;a&gt; Link · Hover</span><span>ANSI invert · red on red-d-40</span></div>
                   </div>
                 </div>
 
+                <h4 class="ui-subhead">Pill · default</h4>
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
-                    <div class="control-swatch-preview">
-                      <button type="button" class="btn">Promluvme si</button>
-                    </div>
-                    <div class="control-swatch-meta">
-                      <span>Main Button · Default</span>
-                      <span>bg: white · fg: black</span>
-                    </div>
+                    <div class="control-swatch-preview"><button type="button" class="btn">Promluvme si</button></div>
+                    <div class="control-swatch-meta"><span>Main · Default</span><span>bg: white · fg: black-d</span></div>
                   </div>
                   <div class="control-swatch">
-                    <div class="control-swatch-preview">
-                      <button type="button" class="btn preview-btn-main-hover">Promluvme si</button>
-                    </div>
-                    <div class="control-swatch-meta">
-                      <span>Main Button · Hover</span>
-                      <span>bg: black · border+fg: white</span>
-                    </div>
+                    <div class="control-swatch-preview"><button type="button" class="btn preview-btn-main-hover">Promluvme si</button></div>
+                    <div class="control-swatch-meta"><span>Main · Hover</span><span>bg: black · border+fg: white</span></div>
+                  </div>
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--side">Ozvěte se mi</button></div>
+                    <div class="control-swatch-meta"><span>Alt · Default</span><span>bg: red · fg: black-d</span></div>
+                  </div>
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--side preview-btn-sec-hover">Ozvěte se mi</button></div>
+                    <div class="control-swatch-meta"><span>Alt · Hover</span><span>bg: black · border+fg: red</span></div>
                   </div>
                 </div>
 
+                <h4 class="ui-subhead">Square · only where specified</h4>
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
-                    <div class="control-swatch-preview">
-                      <button type="button" class="btn btn--side">Ozvěte se mi</button>
-                    </div>
-                    <div class="control-swatch-meta">
-                      <span>Alt Button · Default</span>
-                      <span>bg: red · fg: black</span>
-                    </div>
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--square">Promluvme si</button></div>
+                    <div class="control-swatch-meta"><span>Main · Default</span><span>bg: white · fg: black-d</span></div>
                   </div>
                   <div class="control-swatch">
-                    <div class="control-swatch-preview">
-                      <button type="button" class="btn btn--side preview-btn-sec-hover">Ozvěte se mi</button>
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--square preview-btn-main-hover">Promluvme si</button></div>
+                    <div class="control-swatch-meta"><span>Main · Hover</span><span>bg: black · border+fg: white</span></div>
+                  </div>
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--side btn--square">Ozvěte se mi</button></div>
+                    <div class="control-swatch-meta"><span>Alt · Default</span><span>bg: red · fg: black-d</span></div>
+                  </div>
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--side btn--square preview-btn-sec-hover">Ozvěte se mi</button></div>
+                    <div class="control-swatch-meta"><span>Alt · Hover</span><span>bg: black · border+fg: red</span></div>
+                  </div>
+                </div>
+
+                <h4 class="ui-subhead">Disabled · both shapes</h4>
+                <div class="control-swatch-pair">
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview"><button type="button" class="btn" disabled>Zkopírovat</button></div>
+                    <div class="control-swatch-meta"><span>Pill · Disabled</span><span>bg: black-l · fg: grey</span></div>
+                  </div>
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--square" disabled>Zkopírovat</button></div>
+                    <div class="control-swatch-meta"><span>Square · Disabled</span><span>border = bg · not-allowed</span></div>
+                  </div>
+                </div>
+
+                <h4 class="ui-subhead">Toggle · square state control</h4>
+                <div class="control-swatch-pair">
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview" style="gap: var(--space-1);">
+                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">B</button>
+                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">I</button>
+                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">↗</button>
+                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">A</button>
                     </div>
-                    <div class="control-swatch-meta">
-                      <span>Alt Button · Hover</span>
-                      <span>bg: black · border+fg: red</span>
-                    </div>
+                    <div class="control-swatch-meta"><span>Toggle · On</span><span>bg: red · icon: black-d</span></div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Canonical SBOX -->
+            <!-- SBOX -->
             <div class="ui-unit">
               <div class="ui-unit-head">
                 <h3 class="ui-unit-title">SBOX</h3>
-                <p class="ui-unit-note">border: grey-d · color: grey-l · background: var(--blur-bg) + blur(var(--blur-m))</p>
+                <p class="ui-unit-note">Tab hugs its content · frame: grey-d · body: grey-l · --blur-bg + blur(--blur-m)</p>
               </div>
-              <div class="sbox-grid">
-                <div class="sbox">
-                  <h5 class="sbox-header">FILTERED <span class="kw-red">TRUTH</span></h5>
-                  <div class="sbox-body">
-                    <p class="box-body-text">
-                      Diagnostika reálného stavu firmy bez zkreslení management reporty. Ostré hrany, poloprůhledné černé pozadí a 20px blur.
-                    </p>
-                  </div>
-                </div>
-                <div class="sbox">
-                  <h5 class="sbox-header">TALENT <span class="kw-red">OPTIMIZATION</span></h5>
-                  <div class="sbox-body">
-                    <p class="box-body-text">
-                      Sladění silných stránek lidí s klíčovými byznysovými cíli a jasnou odpovědností za výsledek.
-                    </p>
-                  </div>
-                </div>
+              <h4 class="ui-subhead">Compact · icon + label, body --space-4</h4>
+              <div class="box-grid box-grid--2">
+                <article class="sbox">
+                  <div class="sbox-tab sbox-tab--compact"><span class="sbox-icon" data-box-icon="com-icon-crown"></span><span>VEDENÍ</span></div>
+                  <div class="sbox-body sbox-body--compact"><p class="box-body-text">Aby se rozhodnutí neodkládala nebo je za vedení nemusel dělat pro dobro firmy někdo jiný.</p></div>
+                </article>
+                <article class="sbox">
+                  <div class="sbox-tab sbox-tab--compact"><span class="sbox-icon" data-box-icon="com-icon-gear"></span><span>PROCESY</span></div>
+                  <div class="sbox-body sbox-body--compact"><p class="box-body-text">Aby se z jednorázových dohod staly postupy, které drží i bez nás.</p></div>
+                </article>
+              </div>
+              <h4 class="ui-subhead">Spacious · h6 label, body --space-6</h4>
+              <div class="box-grid box-grid--3">
+                <article class="sbox">
+                  <div class="sbox-tab sbox-tab--spacious">MOC</div>
+                  <div class="sbox-body sbox-body--spacious"><p class="box-body-text">Rozhodnutí nečekají, dělají je ti správní lidé na správných místech.</p></div>
+                </article>
+                <article class="sbox">
+                  <div class="sbox-tab sbox-tab--spacious">ODPOVĚDNOST</div>
+                  <div class="sbox-body sbox-body--spacious"><p class="box-body-text">Vaši lidé drží svoje díly firemní skládačky tak, jak mají.</p></div>
+                </article>
+                <article class="sbox">
+                  <div class="sbox-tab sbox-tab--spacious">DOPAD</div>
+                  <div class="sbox-body sbox-body--spacious"><p class="box-body-text">Investované zdroje přináší výsledky bez větší frustrace.</p></div>
+                </article>
               </div>
             </div>
 
-            <!-- Accordion (Framed + Radio Icons + Red Hover) -->
+            <!-- VERBOX -->
+            <div class="ui-unit">
+              <div class="ui-unit-head">
+                <h3 class="ui-unit-title">VERBOX</h3>
+                <p class="ui-unit-note">Vertical box · h5 tab · stacked items: h6 sub-heading + body text · gap --space-3</p>
+              </div>
+              <article class="verbox">
+                <h5 class="verbox-tab"><span class="kw-red">JAK</span> TO DĚLÁME</h5>
+                <div class="verbox-body">
+                  <div class="box-item">
+                    <h6 class="box-item-h6">Impact od prvního dne</h6>
+                    <p class="box-body-text">Nečekáte měsíce, než přijde „ta reálná práce“. I sběr dat stavíme tak, aby rovnou měnil, jak se ve firmě přemýšlí. Dopad tak začíná už prvním rozhovorem.</p>
+                  </div>
+                  <div class="box-item">
+                    <h6 class="box-item-h6">Rozhodujete vy. Stavíme spolu</h6>
+                    <p class="box-body-text">Jsme na vaší straně. Ne nad vámi, ne místo vás a nikdy proti vám.</p>
+                  </div>
+                  <div class="box-item">
+                    <h6 class="box-item-h6">Zacílená řešení a nástroje</h6>
+                    <p class="box-body-text">Best practice standardy kombinujeme s designem nezbytným pro specifika vaší organizace.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- HORBOX -->
+            <div class="ui-unit">
+              <div class="ui-unit-head">
+                <h3 class="ui-unit-title">HORBOX</h3>
+                <p class="ui-unit-note">A VERBOX on its side · equal columns · column gap --space-7 · padding --space-6 / --space-9 · stacks into a VERBOX at ≤ 960px</p>
+              </div>
+              <article class="horbox">
+                <h5 class="horbox-tab"><span class="kw-red">TŘI</span> PRINCIPY</h5>
+                <div class="horbox-body" style="--cols: 3;">
+                  <div class="box-item">
+                    <h6 class="box-item-h6">Zažít</h6>
+                    <p class="box-body-text">Sdílené zkušenosti, interaktivní setkání a byznys roleplay. Techniky, které se v běžném změnovém managementu využívají pramálo.</p>
+                  </div>
+                  <div class="box-item">
+                    <h6 class="box-item-h6">Uvidět</h6>
+                    <p class="box-body-text">Praktiky zvědomování, proč rozhodujete tak, jak rozhodujete, a proč nejste tam, kde vnitřně cítíte, že byste měli být.</p>
+                  </div>
+                  <div class="box-item">
+                    <h6 class="box-item-h6">Změnit</h6>
+                    <p class="box-body-text">Když si změnu odpracujete spolu s námi, po našem odchodu se ke starým spouštěčům byznysových nešvarů už nevrátíte.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Ordered list -->
+            <div class="ui-unit">
+              <div class="ui-unit-head">
+                <h3 class="ui-unit-title">Ordered List</h3>
+                <p class="ui-unit-note">Text Geist Regular 16/24 grey-l · numerals Geist Mono 14 grey · bold = Geist 700 white · no gap between items</p>
+              </div>
+              <div class="ui-framed-center">
+                <ol class="demo-ol">
+                  <li><span><b>Vyplňte</b> jméno, pozici a kontakty.</span></li>
+                  <li><span><b>Zkontrolujte</b> náhled podpisu a případně upravte barvu odkazu.</span></li>
+                  <li><span><b>Zkopírujte</b> podpis tlačítkem a vložte ho do nastavení vašeho e-mailu.</span></li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Accordion: radio + arrow -->
             <div class="ui-unit">
               <div class="ui-unit-head">
                 <h3 class="ui-unit-title">Accordion</h3>
-                <p class="ui-unit-note">Active, Hover &amp; Static states with radio indicators (click any row to toggle)</p>
+                <p class="ui-unit-note">Radio: inside sections, 1–3 paragraphs · Arrow: self-contained blocks with more content (click any row to toggle)</p>
               </div>
+
+              <h4 class="ui-subhead">Radio · inside sections (1–3 paragraphs)</h4>
               <div class="ui-framed-center">
                 <div class="demo-acc-stack" id="ui-demo-accordion">
                   <div class="demo-acc-item is-open">
@@ -361,6 +473,49 @@
                     </button>
                     <div class="demo-acc-panel" hidden>
                       Diskuse běží v kruhu, protože není jasné, kdo má konečné slovo a jaký je závazný výstup porady.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="ui-subhead">Arrow · self-contained blocks (several boxes / elements)</h4>
+              <div class="ui-framed-center">
+                <div id="ui-demo-accordion-arrow" style="width:100%;max-width:780px;">
+                  <div class="acc-arrow is-open">
+                    <button type="button" class="acc-arrow-head" aria-expanded="true">
+                      <span class="acc-arrow-title">Jak vypadá spolupráce krok za krokem a co v ní dostanete</span>
+                      <span class="acc-arrow-ind" aria-hidden="true">↑</span>
+                    </button>
+                    <div class="acc-arrow-body">
+                      <div class="box-grid box-grid--2">
+                        <article class="sbox">
+                          <div class="sbox-tab sbox-tab--compact"><span class="sbox-icon" data-box-icon="com-icon-tool"></span><span>NÁSTROJE</span></div>
+                          <div class="sbox-body sbox-body--compact"><p class="box-body-text">Best practice standardy s designem pro vaši organizaci.</p></div>
+                        </article>
+                        <article class="sbox">
+                          <div class="sbox-tab sbox-tab--compact"><span class="sbox-icon" data-box-icon="com-icon-coffee"></span><span>SPOLUPRÁCE</span></div>
+                          <div class="sbox-body sbox-body--compact"><p class="box-body-text">Rozhodujete vy, stavíme spolu.</p></div>
+                        </article>
+                      </div>
+                      <p class="box-body-text">Dopad začíná už prvním rozhovorem a zůstáváme, dokud to nefunguje bez nás.</p>
+                    </div>
+                  </div>
+                  <div class="acc-arrow is-hover-demo">
+                    <button type="button" class="acc-arrow-head" aria-expanded="false">
+                      <span class="acc-arrow-title">Co všechno je součástí první fáze</span>
+                      <span class="acc-arrow-ind" aria-hidden="true">↓</span>
+                    </button>
+                    <div class="acc-arrow-body" hidden>
+                      <p class="box-body-text">Diagnostika reálného stavu firmy, sdílená mapa rozhodování a první změny v praxi.</p>
+                    </div>
+                  </div>
+                  <div class="acc-arrow">
+                    <button type="button" class="acc-arrow-head" aria-expanded="false">
+                      <span class="acc-arrow-title">Jak dlouho to trvá</span>
+                      <span class="acc-arrow-ind" aria-hidden="true">↓</span>
+                    </button>
+                    <div class="acc-arrow-body" hidden>
+                      <p class="box-body-text">Podle rozsahu týdny až měsíce. Délku nastavíme společně na začátku.</p>
                     </div>
                   </div>
                 </div>
@@ -408,15 +563,23 @@
             <div class="ui-unit">
               <div class="ui-unit-head">
                 <h3 class="ui-unit-title">Minimal Form</h3>
-                <p class="ui-unit-note">Bottom-bordered input + pill CTA button</p>
+                <p class="ui-unit-note">Bottom-bordered input (grey-d, focus red) + CTA · errors are red: message and underline</p>
               </div>
-              <div class="ui-framed-center">
+              <div class="ui-framed-center" style="flex-direction:column; gap: var(--space-6);">
                 <form class="demo-minimal-form" onsubmit="event.preventDefault(); showToast('FORM SUBMITTED');">
                   <div class="demo-minimal-field">
                     <label for="demo-contact-input" class="demo-minimal-label">Nebo nám nechte kontakt</label>
                     <input id="demo-contact-input" type="text" class="demo-minimal-input" placeholder="E-MAIL NEBO TELEFON" />
                   </div>
                   <button type="submit" class="btn btn--side">Ozvěte se mi</button>
+                </form>
+                <form class="demo-minimal-form" onsubmit="event.preventDefault();">
+                  <div class="demo-minimal-field is-error">
+                    <label for="demo-contact-error" class="demo-minimal-label">Chyba ve vstupu</label>
+                    <input id="demo-contact-error" type="text" class="demo-minimal-input" value="jana@" />
+                    <span class="demo-minimal-error">Neplatný e-mail nebo telefon</span>
+                  </div>
+                  <button type="submit" class="btn btn--side" disabled>Ozvěte se mi</button>
                 </form>
               </div>
             </div>
@@ -513,7 +676,7 @@
           <h2 class="section-title">DESIGN.<span class="kw-red">MD</span><span class="arrow-glyph" aria-hidden="true">↘</span></h2>
           <div class="section-desc-wrap">
             <p class="section-desc">
-              Machine-readable design system specification loaded from <code>./DESIGN.md</code>, ready to paste directly into LLM system prompts.
+              Machine-readable design system specification (v0.9), embedded in this page and also available as <code>./DESIGN.md</code>, ready to paste directly into LLM system prompts.
             </p>
           </div>
         </div>
@@ -526,7 +689,7 @@
               <a href="./DESIGN.md" download="DESIGN.md" class="btn btn--side">Download .md</a>
             </div>
           </div>
-          <pre class="code-block" id="raw-markdown-display">Loading DESIGN.md...</pre>
+          <pre class="code-block" id="raw-markdown-display"></pre>
         </div>
       </section>
 
@@ -543,6 +706,7 @@
         <div class="barcode-long-wrap" id="footer-barcode-long"></div>
         <div class="barcode-short-wrap" id="footer-barcode-short"></div>
       </div>
+      <span class="version-label">v0.9 2026-12-09</span>
     </div>
 
     <div class="chrome-end chrome-end--br">
@@ -551,6 +715,276 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="text/markdown" id="design-md-src">
+# DESIGN.md — Court of Moravia
+> **Version:** v0.9 · **Snapshot Date:** 9 Dec 2026
+
+---
+
+## 0. Online Tools
+
+Internal web tools built on this design system. Both are in this repository:
+
+<a class="btn" href="/signature">/signature</a> <a class="btn" href="/business-card">/business-card</a>
+
+* `/signature` — e-mail signature builder for colleagues.
+* `/business-card` — digital business cards (internal proof of concept).
+
+---
+
+## 1. Core Design Principles & Rules
+
+When generating UI, web pages, or digital assets for **Court of Moravia (COM)**, strictly follow these rules (for slide deck layouts, see the separate `com-decks.md` specification):
+
+1. **01 NEAR-BLACK CANVAS & WEB BLUR SURFACES:** `--color-black` (`#121212`) is the darkest background and the primary canvas. Nothing is ever placed on `--color-black-d` (`#000000`); it is a foreground colour (see rule 02). In static exports, surfaces remain solid `--color-black`. On live web interfaces, translucent containers (`topbar`, `bottombar`, `SBOX`, `VERBOX`, `HORBOX`, cards, accordions) use `background: var(--blur-bg)` (`rgba(18, 18, 18, 0.5)`) paired with `backdrop-filter: blur(var(--blur-m))` (`1.25rem` / `20px`). Never use backdrop blur when generating PDFs or static posts.
+2. **02 STRICT MONOCHROME + RED ACCENT SYSTEM:** Production systems use strictly Black (`#000000`, `#121212`, `#1F1F1F`), White (`#FFFFFF`), Grey (`#EBE7E0`, `#808080`, `#424242`), and the Red accent family (`#EB3535`, `#910606`). No yellow, orange, or green—ever, including status and error states.
+   * **Black roles:**
+     * `--color-black-d` (`#000000`) is used **only** as the foreground (text/icon) colour on filled buttons. It is used elsewhere only in rare, deliberate exceptions and **never** as a background.
+     * `--color-black` (`#121212`) is the darkest background and the canvas.
+     * `--color-black-l` (`#1F1F1F`) is the colour of the lines that live in the background of the frame (topbar/bottombar rules, corner-cell lines) and of the disabled-button fill.
+   * **Decoration & non-essential chrome signals are always `--color-grey-d` or `--color-black-l`, nothing else.** `--color-black-l` is for what sits *in the background* of the page frame; `--color-grey-d` is for the frames *around content*:
+     * `--color-grey-d` (`#424242`): the borders around `SBOX` / `VERBOX` / `HORBOX`, accordions, cards and other content containers; non-interactive decorative SVG shapes (corner icons, barcode rails); separators; the line under form inputs (`border-bottom`); input placeholders.
+     * `--color-black-l` (`#1F1F1F`): topbar and bottombar rules, corner-cell lines.
+   * **Interactive Elements:** Buttons, links, active controls, and keyword highlights use `--color-red`.
+   * **Error States:** Error messages and the underline of an invalid field use `--color-red`.
+   * **Exception (e-mail signature content only):** The content of the e-mail signature uses red `#CF1717`, because the spec red does not reach AA on the white background of an e-mail. This is a deliberate exception and applies to nothing else.
+3. **03 STRICT TEXT COLOR ROLES:**
+   * **Headings (`h1`–`h6`):** Always pure white (`--color-white`, `#FFFFFF`), with optional inline highlight spans of **2–4 key words** emphasized in Red (`--color-red`, `#EB3535`).
+   * **Body Text (`body`):** Always `--color-grey-l` (`#EBE7E0`) with `max-width: 66ch`. Bold passages inside body text are `--color-white`.
+   * **Secondary Labels / Eyebrows / Microtype:** `--color-grey` (`#808080`) or `--color-grey-l` (`#EBE7E0`).
+4. **04 TYPOGRAPHY ROLES, SELF-HOSTED FONTS & MEASURE:** `Geist` is used for `h1` display titles, `body` text, the text of ordered lists, and the bottom label of two-part CTA buttons. `Geist Mono` is used for everything else (`h2`–`h6`, box headers, navigation, UI buttons, and the numerals of ordered lists). All text outside `body` copy and ordered-list text uses `text-transform: uppercase`. Body paragraphs must never exceed `max-width: 66ch`.
+   * **Weights:** `Geist`/`Geist Mono` run from Light (300) to Regular (400) for display and reading text. **Bold (700) is a convention for two things only:** button labels (more prominent than surrounding text), and emphasized phrases inside body text and ordered lists. Headings are never bold.
+   * **Font Embedding:** Never rely solely on external Google Fonts CDN during PDF generation; always load local self-hosted font files (`./fonts/`) via `@font-face` and embed them into exported PDFs. The Bold (700) cut of both families must be included.
+5. **05 8PX SCALE FOR SPACING AND SIZES, NUMBERING & MOTION:** All spacing and layout rhythm strictly follow multiples of `8px` (`0.5rem` increments: `8px`, `16px`, `24px`, `32px`, `40px`, `48px`, `56px`, `64px`, `72px`, `88px`, `96px`). Off-scale values (such as `12px`, `10px`, `6px`, `3px`) do not exist. Component dimensions (heights, widths, icon and cell sizes) sit on the same scale.
+   * **Strokes are `1px` everywhere**, globally (`--border-width-thin`). There is no `2px` stroke, not even in slide decks.
+   * **Exempt from the scale:** the `1px` strokes, font sizes and line-heights, and intrinsic SVG geometry. Borders are included in the box (`box-sizing: border-box`), so a `64px` cell with a `1px` border is still `64px`.
+   * **Fluid tokens stay on the scale:** fluid spacing tokens are wrapped in `round(…, 0.5rem)` so that at every viewport width the result is a multiple of `8px`.
+   * Vertical gaps between `body` text and headings scale proportionally: at least `24px` below `h3`–`h6`, at least `40px` below `h2`, and at least `64px` below `h1`.
+   * **Leading Zeros Convention:** Use a leading zero (`01`, `02`…) on numbered chapters, pages, or items **only** when the total count of those elements in the document exceeds 10; otherwise use unpadded numbers (`1`, `2`, `3`…).
+   * **Transitions:** Interactive transitions use `transition: all .15s ease-in-out`. Hover transitions of parts of one component (for example, header and body of an accordion) must share the same duration so no delay is visible.
+6. **06 GEOMETRY CONTRAST (SHARP CONTAINERS VS. PILL CONTROLS):**
+   * **Passive Structural Containers:** Cards, `SBOX`, `VERBOX`, `HORBOX`, accordions, inputs, status badges, and perimeter frames maintain strict `0px` (`--radius-none`) sharp corners. Composite blocks never carry an outer wrapper border as a whole.
+   * **Interactive Buttons & Directional Controls:** Interactive action buttons and small directional controls are **pill** by default (`border-radius: 999px`, `--radius-pill`) so they read immediately as clickable controls and contrast clearly against sharp `0px` passive containers. A **square** variant (`0px`) exists and is used only where a brief or component explicitly says so (see Buttons).
+   * **Export Format:** Client-facing presentations and documents must **always** be exported and delivered as **PDF**—never as `.pptx` or `.docx`.
+7. **07 FUNCTIONAL MINIMALISM:** Zero decorative "tech larp" or terminal cosplay—never use `//`, `/`, or bracketed flavor text as inline dividers. Minimize eyebrow text (`h5` section numbers) to an absolute minimum.
+
+---
+
+## 2. Design Tokens
+
+### Colors
+| Token | Value | Role / Usage |
+| :--- | :--- | :--- |
+| `--color-black-d` | `#000000` | Foreground only: text/icon colour on filled buttons. Never a background |
+| `--color-black` | `#121212` | Darkest background and primary canvas |
+| `--color-black-l` | `#1F1F1F` | Background-layer lines (topbar/bottombar rules, corner-cell lines) and disabled-button fill |
+| `--color-grey-d` | `#424242` | Frames around `SBOX`/`VERBOX`/`HORBOX`, accordions and cards; non-interactive decorative SVG; separators; line under form inputs; input placeholders |
+| `--color-grey` | `#808080` | Secondary labels, eyebrows, status badge, ordered-list numerals, version label, and `h2` trailing `↘` arrow |
+| `--color-grey-l` | `#EBE7E0` | Primary `body` text color and light neutral surface |
+| `--color-white` | `#FFFFFF` | `h1`–`h6` headers (with optional 2–4 word `--color-red` highlights), bold text inside body copy, input text, and main button fill |
+| `--color-red-d` | `#910606` | Dark accent border and (via `--color-red-d-40`) hover tint |
+| `--color-red-d-40` | `rgba(145, 6, 6, 0.40)` | Translucent hover surface tint for links, interactive rows, cards, and accordions |
+| `--color-red` | `#EB3535` | Primary interactive accent, links, secondary buttons, errors, and keyword highlights. Reaches AA (4.5:1) on `--color-black` |
+
+### Typography
+| Token | Value | Role / Usage |
+| :--- | :--- | :--- |
+| `--font-body` | `'Geist', sans-serif` | Display `h1`, `body` reading copy (`max-width: 66ch`), ordered-list text, and two-part CTA label |
+| `--font-header` | `'Geist Mono', monospace` | Technical headings `h2`–`h6`, box headers, ordered-list numerals, navigation, and UI buttons |
+| `--font-size-h1` | `clamp(2.75rem, 8.33vw, 10rem)` | Hero display (`44px` → `160px`, `Geist` Light, `110%` line-height) |
+| `--font-size-h2` | `clamp(2rem, 5vw, 6rem)` | Section display (`32px` → `96px`, `Geist Mono` Light, `110%` line-height) |
+| `--font-size-h3` | `clamp(1.75rem, 3.33vw, 4rem)` | Technical display (`28px` → `64px`, `Geist Mono` ExtraLight, `110%` line-height) |
+| `--font-size-h4` | `clamp(1.5rem, 2.5vw, 3rem)` | Sub-display / deck title (`24px` → `48px`, `Geist Mono` Light, `110%` line-height) |
+| `--font-size-h5` | `clamp(1.25rem, 1.67vw, 2rem)` | Box headers `SBOX`/`VERBOX`/`HORBOX` (`20px` → `32px`, `Geist Mono` Regular, `+4%` tracking) |
+| `--font-size-h6` | `clamp(1.125rem, 1.25vw, 1.5rem)` | Subheadings and navigation lists (`18px` → `24px`, `Geist Mono` Light, `130%` line-height) |
+| `--font-size-body` | `clamp(1rem, 1.25vw, 1.5rem)` | Primary reading copy (`16px` → `24px`, `Geist` Regular, `130%` line-height) |
+| `--font-size-micro` | `0.875rem` | Micro labels, navigation, buttons, status badge, version label, and metadata (`14px`, `Geist Mono` Regular, `+4%` tracking) |
+
+### Spacing (8px Fluid Grid)
+All fluid values are wrapped in `round(…, 0.5rem)` so they always resolve to a multiple of `8px`.
+
+| Token | Value | Role / Usage |
+| :--- | :--- | :--- |
+| `--space-1` | `0.5rem` | `8px` — Base grid increment, small icon-to-label gap |
+| `--space-2` | `1rem` | `16px` — Button gaps, list/accordion gaps, compact padding |
+| `--space-3` | `1.5rem` | `24px` — Minimum gap below `h3`–`h6`, box header vertical padding |
+| `--space-4` | `round(clamp(1.5rem, 2vw, 2rem), 0.5rem)` | `24px` → `32px` — Eyebrow-to-`h2` gap, compact `SBOX` body padding |
+| `--space-5` | `round(clamp(1.5rem, 2.5vw, 2.5rem), 0.5rem)` | `24px` → `40px` — Minimum gap below `h2`, box header horizontal padding |
+| `--space-6` | `round(clamp(1.5rem, 3vw, 3rem), 0.5rem)` | `24px` → `48px` — Section vertical rhythm, spacious `SBOX` body padding |
+| `--space-7` | `round(clamp(2rem, 3.5vw, 3.5rem), 0.5rem)` | `32px` → `56px` — `HORBOX` column gap, UI stack spacing |
+| `--space-8` | `round(clamp(2rem, 4vw, 4rem), 0.5rem)` | `32px` → `64px` — Minimum gap below `h1`, `VERBOX` vertical stack gap |
+| `--space-9` | `round(clamp(2rem, 4.5vw, 4.5rem), 0.5rem)` | `32px` → `72px` — Horizontal inner padding inside `HORBOX` |
+| `--space-11` | `round(clamp(1.5rem, 5.5vw, 5.5rem), 0.5rem)` | `24px` → `88px` — Section description horizontal inset |
+| `--space-12` | `round(clamp(3rem, 6vw, 6rem), 0.5rem)` | `48px` → `96px` — Outer container and major section padding |
+
+### Sizes (on the 8px scale)
+| Token | Value | Role / Usage |
+| :--- | :--- | :--- |
+| `--cell-size` | `4rem` | `64px` — Corner cell and minimum height of topbar/bottombar (border included) |
+| `--mark-size` | `2rem` | `32px` — Corner icon size |
+| `--rail-size` | `round(calc(var(--mark-size) * 2 / 3), 0.5rem)` | `24px` — Height of every barcode/PDF417 rail: one third smaller than a corner icon, snapped to the 8px scale |
+
+### Blur, Border Width & Border Radius
+| Token | Value | Role / Usage |
+| :--- | :--- | :--- |
+| `--blur-m` | `1.25rem` | `20px` — Web-only backdrop blur radius (never used in PDF/static exports) |
+| `--blur-bg` | `rgba(18, 18, 18, 0.5)` | Translucent `--color-black` surface fill paired with `backdrop-filter: blur(var(--blur-m))` |
+| `--border-width-thin` | `1px` | The only stroke width: borders, dividers, frame rules, everywhere (web, print, decks) |
+| `--radius-none` | `0px` | Mandatory sharp corners for all passive containers, cards, boxes, and frames |
+| `--radius-pill` | `999px` | Default rounding for interactive buttons and circular arrow controls |
+
+---
+
+## 3. Shapes & Marks (`./svgs/`)
+
+All vector assets live in `./svgs/` and use `currentColor` so they dynamically inherit `--color-grey-d` (non-interactive) or `--color-red` (interactive). They are organized into 5 groups:
+
+1. **Main:**
+   * `./svgs/com-logo-full.svg` — Primary horizontal lockup.
+   * `./svgs/com-logo.svg` — Compact `COM` wordmark for headers and corner slots.
+2. **Corners:**
+   * Placed in diagonal pairs (`Top-Left + Bottom-Right` and `Top-Right + Bottom-Left`, `--mark-size` × `--mark-size`) inside the `--cell-size` × `--cell-size` corner cells: `com-d4.svg`, `com-d6.svg`, `com-d8.svg`, `com-d10.svg`, `com-d12.svg`, `com-d20.svg`, `com-aztec-a.svg`, `com-aztec-b.svg`, `com-c.svg`, `com-o.svg`, `com-m.svg`, `com-g.svg` (Guild only), `com-logo-alt.svg`.
+3. **Rails:**
+   * **Rule:** every rail is `--rail-size` high (`24px`), i.e. one third smaller than a corner icon (`--mark-size`).
+   * Rendered along lateral (`-90deg` left / `+90deg` right) and horizontal perimeter rails: `com-barcode-long.svg` (full-width rail when space permits), `com-barcode-short.svg` (compact rail fallback), `com-pdf417.svg`.
+4. **Controls:**
+   * `./svgs/com-arrow-big.svg` — Large directional arrow used exclusively for navigating across major page sections, full-screen steps, or pages.
+   * `./svgs/com-arrow-small.svg` — Single small directional arrow SVG rotated via CSS (`0deg`, `90deg`, `180deg`, `-90deg`) as needed for intra-component navigation (carousels, local triggers).
+   * `./svgs/com-radio.svg` & `./svgs/com-radio-active.svg` — Section progress nodes and the indicator of the radio accordion.
+5. **Icons (Rare / Custom Human-Crafted):**
+   * `./svgs/com-icon-coffee.svg`, `./svgs/com-icon-crown.svg`, `./svgs/com-icon-gear.svg`, `./svgs/com-icon-tool.svg`.
+   * *Rule & Disclaimer:* These icons are vectorized glyphs from the Nerd Font build of `Geist Mono`. Do not bundle the full Geist Mono Nerd Font into repositories—these marks are used rarely and are crafted manually by a human (Kevin).
+
+---
+
+## 4. Web UI Components & Viewport Rules
+
+### Topbar & Bottombar (Web Frame Chrome)
+* Sticky outer bars (`min-height: var(--cell-size)`) with `background: var(--blur-bg)`, `backdrop-filter: blur(var(--blur-m))`, `var(--border-width-thin) solid var(--color-black-l)` inner rules, and corner mark slots.
+* **Version label:** the bottombar carries the document/app version on the right, in the form `v0.9 2026-12-09` (`vMAJOR.MINOR YYYY-MM-DD`), `Geist Mono` `--font-size-micro`, `--color-grey`.
+* **Export Rule:** Backdrop blur (`--blur-m`) is strictly for live web interfaces—never use blur when generating PDFs or static social posts.
+
+### Status Badge
+* Transient confirmation shown on the right side of the topbar, for example after copying. Text pattern `COPIED: $type` (localised; e.g. `ZKOPÍROVÁNO: PRVNÍ E-MAIL`).
+* `Geist Mono` `--font-size-micro` (`14px`), `background: transparent`, `color: var(--color-grey)`, `border: var(--border-width-thin) solid var(--color-grey)`, `0px` radius (it is passive, not a button).
+* Disappears by itself after a few seconds.
+
+### Links (`<a>`)
+* **Default:** `color: var(--color-red); text-decoration: underline;` with `::after { content: "↗"; }` directly attached to the link text to clearly indicate clickability. The arrow is always generated by `::after`, never typed as a character in the text.
+* **Hover (ANSI invert, like a terminal selection):** `color: var(--color-red); background: var(--color-red-d-40);` with no extra padding, so the highlight hugs the text and the `↗` exactly. No `line-through`.
+
+### Buttons
+* **Shape:** two shapes share every colour and state below.
+  * **Pill (default):** `border-radius: var(--radius-pill)`. Used everywhere unless a brief or component says otherwise.
+  * **Square:** `border-radius: var(--radius-none)`. Used only where explicitly specified (for example the toggle controls of the e-mail signature builder: bold, italic, link, colour).
+* **Labels:** `Geist Mono` Bold (`700`), `--font-size-micro`; the bottom label of a two-part CTA is `Geist` Bold (`700`). Filled buttons use `--color-black-d` as the label colour.
+* **Main Button (Primary CTA):**
+  * Default: `background-color: var(--color-white); border: var(--border-width-thin) solid var(--color-white); color: var(--color-black-d);`
+  * Hover: `background-color: var(--color-black); border-color: var(--color-white); color: var(--color-white);`
+* **Alt / Secondary Button:**
+  * Default: `background-color: var(--color-red); border: var(--border-width-thin) solid var(--color-red); color: var(--color-black-d);`
+  * Hover: `background-color: var(--color-black); border-color: var(--color-red); color: var(--color-red);`
+* **Toggle (square, state control):** on = `background: var(--color-red)` with a `--color-black-d` icon.
+* **Disabled (all buttons, both shapes):** `background-color: var(--color-black-l); color: var(--color-grey); border-color: var(--color-black-l)` (the border takes the background colour, so no frame is visible); `cursor: not-allowed`; no hover effect. It must never look like decoration.
+
+### Boxes: SBOX, VERBOX, HORBOX
+All three share one surface: `0px` corners, `border: var(--border-width-thin) solid var(--color-grey-d)`, `background: var(--blur-bg)` + `backdrop-filter: blur(var(--blur-m))` on the web (solid `--color-black` in static/PDF), header text `--color-white`, body text `--color-grey-l` (`max-width: 66ch`). Each is a **tab** (the header) sitting on a **body**. The tab never stretches: it **hugs** its content (`width: fit-content`) and has `border-bottom: none`, so it joins the body's top edge. Only the body is full width.
+
+* **SBOX** — a box with a hug-content header and one text body.
+  * *Compact* (short statements, with a category icon): tab padding `var(--space-2)`, icon `16px` + `--space-1` gap + label in `Geist Mono` Regular `16px`; body padding `var(--space-4)`.
+  * *Spacious* (longer text, no icon): tab padding `var(--space-3) var(--space-5)`, label in `h6` style; body padding `var(--space-6)`.
+* **VERBOX** — a vertical box: tab in `h5` style (`var(--space-3) var(--space-5)` padding), body holds a **vertical stack** of items with `gap: var(--space-3)` and padding `var(--space-4) var(--space-5)`. Each item is a sub-heading (`h6` style, `--color-white`) above body text, separated by `--space-1`.
+* **HORBOX** — a VERBOX laid out **horizontally**: the same tab and the same items, but the body is a row of equal columns (`display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr))`), `column-gap: var(--space-7)`, padding `var(--space-6) var(--space-9)`. At `<= 960px` it collapses into a VERBOX.
+* A box with a hug-content header is an `SBOX`, not a new component.
+
+### Ordered Lists (`ol`, step lists)
+* Item text: `Geist` Regular, `16px / 24px`, `--color-grey-l`. Emphasized phrases: `Geist` Bold (`700`), `--color-white`.
+* Numerals: `Geist Mono`, `--font-size-micro` (`14px`), `--color-grey`.
+* No gap between items. Only `h6` and navigation lists are set in `Geist Mono`; ordered lists are not.
+
+### Accordion
+Sharp `0px` items stacked vertically (`gap: var(--space-2)`) on `var(--blur-bg)` + `blur(var(--blur-m))` with `var(--border-width-thin) solid var(--color-grey-d)`. Title is uppercase in `var(--color-red)`. **Which variant to use depends on the content:**
+
+* **Radio accordion** — for accordions *inside a section* whose content is short (1–3 paragraphs of text).
+* **Arrow accordion** — for accordions that are *self-contained blocks* with more content (several boxes or elements inside).
+
+| State | **Radio accordion** | **Arrow accordion** |
+| :--- | :--- | :--- |
+| Layout | Indicator `com-radio.svg` leads the row, on the left | Indicator `↓` / `↑` (`Geist Mono` text) is **right-aligned**; the title has a right padding of at least `var(--space-5)` so text never runs into the arrow |
+| Collapsed | `com-radio.svg`, title in `--color-red` | `↓`, title in `--color-red` |
+| Hover | Border → `--color-red-d`, background tint `--color-red-d-40`, radio → `--color-red-d`, title stays `--color-red` | Border of the **header only** → `--color-red` (including the top edge of the body, which is the header's bottom edge); the border of the body stays unchanged |
+| Expanded | Border → `--color-red`, radio swaps to `com-radio-active.svg` in `--color-red`, reveals `body` copy (`max-width: 66ch`) | Indicator becomes `↑`, border → `--color-red`, reveals the content |
+
+* In the arrow variant, the header and the body transition with the same duration (`.15s ease-in-out`), otherwise a delay is visible at the shared edge.
+
+### Quote Carousel
+* Centered `body` quote copy flanked by transparent directional buttons housing `com-arrow-small.svg` (`var(--color-red)`, hover `var(--color-red-d)`, rotated `180deg` on the left).
+* Bottom position indicator uses circular `8px` dots (`var(--color-grey-d)`, hover `var(--color-red-d)`) with the active slide stretched into a `24px` pill (`var(--color-red)`).
+
+### Team Card
+* Two-column border-joined card (`0px` radius, `var(--border-width-thin) solid var(--color-grey-d)`): square `1:1` portrait on the left, `Geist Mono` name and `Geist` bio on the right.
+* **Photography Filter Rule:** Team portraits are always rendered in high-contrast black & white via CSS: `filter: grayscale(100%) contrast(1.25);`.
+
+### Client Logos
+* Always monochrome SVG vectors colored in `var(--color-grey)` (`#808080`) with uniform optical height (`40px`) and `var(--color-white)` on hover.
+
+### Minimal Form
+* Transparent input fields with no enclosing box. Text `var(--color-white)`, placeholder `var(--color-grey-d)`, only a bottom border (`border-bottom: var(--border-width-thin) solid var(--color-grey-d)`), transitioning to `var(--color-red)` on `:focus`, paired with a submit button (pill by default).
+* **Error:** the message and the underline of the invalid field are `var(--color-red)`. No other colour is used for errors.
+
+### Ambient Shader & Footer Curtain (Experimental — Web Only)
+* **Status:** Experimental background layer for web properties only.
+* **States:** Full-color animated 3D geometry on the opening Hero section; transitions to desaturated grayscale & darkened (`grayscale(100%) brightness(0.45)`) once the user scrolls into content sections.
+* **Footer Darkening:** The final section of a web page applies a dark bottom gradient curtain (`linear-gradient(to top, #121212 0%, rgba(18,18,18,0.92) 40%, transparent 100%)`) so team cards, client logos, and legal info remain crisp and legible.
+
+### Scroll Behavior
+* **Locked (Section-Snap) Scroll:** Used exclusively on sales-focused **landing pages** where pacing a concise narrative is the goal.
+* **Unlocked (Natural) Scroll:** Used on content-heavy web properties (documentation, articles, design system reference) and **always enforced on viewports `<= 960px`**.
+
+---
+
+## 5. Strict Anti-Patterns (Do NOT Generate)
+* **No rounded passive containers:** Never apply `border-radius` to cards, `SBOX`/`VERBOX`/`HORBOX` blocks, accordions, team cards, status badges, or frames (`0px` only; rounding is reserved strictly for interactive buttons and circular icon controls).
+* **No multi-color rainbows:** Never introduce blue, green, yellow, orange, or violet accents—stick strictly to Black, White, Greys, and the Red accent family. Errors are red.
+* **No `--color-black-d` backgrounds:** `#000000` is a foreground colour for filled buttons only; the darkest background is `--color-black`.
+* **No off-scale spacing or sizes:** No `12px`, `10px`, `6px`, `3px` or other values outside the 8px scale (the `1px` stroke and font sizes excepted).
+* **No strokes other than `1px`.**
+* **No off-brand fonts:** Never substitute `Geist` or `Geist Mono` with Inter, Roboto, serif, or script fonts.
+* **No blur in static exports:** Never use `backdrop-filter: blur()` in PDF decks or static social graphics.
+* **No tech cosplay:** Never use `//` or similar decoration-only patterns between words or at the start of sections.
+
+---
+
+## 6. Open Decisions (v0.9)
+* **`com-decks.md`** has not been reviewed against the new `--color-black` (`#121212`) canvas, the `#EB3535` red, and the `1px` stroke rule; it may still assume `#000000`, `#DF1717`, and `2px` frames.
+* **Red on hover tint.** `--color-red` on `--color-red-d-40` is 3.9:1 (see section 7). It is the one remaining pair below AA for body-size text; a lighter red is not an accepted fix.
+
+---
+
+## 7. Contrast Reference (WCAG 2.x, computed)
+Ratios on `--color-black` (`#121212`) unless noted. AA = 4.5:1 text (3:1 large text and UI components), AAA = 7:1 text (4.5:1 large text).
+
+| Pair | Ratio | Result |
+| :--- | :--- | :--- |
+| `--color-white` | 18.7 | AA, AAA |
+| `--color-grey-l` | 15.2 | AA, AAA |
+| `--color-red` (`#EB3535`) | 4.5 | AA, not AAA |
+| `--color-grey` | 4.7 | AA, not AAA |
+| `--color-grey` on `--color-black-l` (disabled button) | 4.2 | large AA only (disabled controls are exempt) |
+| `--color-red` on `--color-black-l` | 4.0 | large text and UI only |
+| `--color-red` on hover tint (`--color-red-d-40`) | 3.9 | large text and UI only |
+| `--color-black-d` on `--color-red` (alt button) | 5.1 | AA |
+| `--color-black-d` on `--color-white` (primary button) | 21.0 | AA, AAA |
+| `--color-grey-d` (placeholder, frames, decor) | 1.9 | fails; decorative or non-essential use only |
+| `--color-red-d` (border, tint) | 2.0 | fails; decorative or non-essential use only |
+| `--color-black-l` lines | 1.1 | decorative frames only |
+| `#CF1717` on white (e-mail signature) | 5.5 | AA (the spec red is 4.1 on white, hence the exception) |
+
+---
+
+v0.9 2026-12-09
+</script>
 
   <script>
     const SVG_ASSETS = [
@@ -573,7 +1007,7 @@
       { id: 'com-g',             name: 'G',             group: 'corners',  note: 'Guild Only',           file: './svgs/com-g.svg'             },
       { id: 'com-logo-alt',      name: 'LOGO ALT',      group: 'corners',  file: './svgs/com-logo-alt.svg'      },
 
-      // Rails (37px height)
+      // Rails (--rail-size, 24px)
       { id: 'com-barcode-long',  name: 'BARCODE LONG',  group: 'rails',    note: 'Full-Width Rail',      file: './svgs/com-barcode-long.svg',  isFullRail: true },
       { id: 'com-barcode-short', name: 'BARCODE SHORT', group: 'rails',    note: 'Compact Rail',         file: './svgs/com-barcode-short.svg' },
       { id: 'com-pdf417',        name: 'PDF417',        group: 'rails',    note: 'Bottom / Compact Rail',file: './svgs/com-pdf417.svg'        },
@@ -595,66 +1029,75 @@
       {
         category: 'Barvy',
         tokens: [
-          { name: '--color-black',    value: '#000000',              desc: 'Primární pozadí plátna a text uvnitř vyplněných tlačítek' },
-          { name: '--color-grey-d',   value: '#424242',              desc: 'Strukturální linky, rámečky, oddělovače a neinteraktivní SVG tvary' },
-          { name: '--color-grey',     value: '#808080',              desc: 'Sekundární popisky, čísla sekcí a koncová šipka ↘ u nadpisů' },
+          { name: '--color-black-d',  value: '#000000',              desc: 'Pouze popředí: text a ikony na vyplněných tlačítkách. Nikdy pozadí' },
+          { name: '--color-black',    value: '#121212',              desc: 'Nejtmavší pozadí a hlavní plátno' },
+          { name: '--color-black-l',  value: '#1F1F1F',              desc: 'Čáry v pozadí rámu (topbar, bottombar, rohové buňky) a výplň disabled tlačítka' },
+          { name: '--color-grey-d',   value: '#424242',              desc: 'Rámečky kolem SBOX / VERBOX / HORBOX, akordeonů a karet, dekorativní SVG, oddělovače, čára pod inputem a placeholdery' },
+          { name: '--color-grey',     value: '#808080',              desc: 'Sekundární popisky, status badge, číslice v seznamech, verze a koncová šipka ↘ u nadpisů' },
           { name: '--color-grey-l',   value: '#EBE7E0',              desc: 'Primární barva běžného textu (body) a světlých neutrálních povrchů' },
-          { name: '--color-white',    value: '#FFFFFF',              desc: 'Nadpisy h1–h6 (s volitelným zvýrazněním 2–4 slov v červené) a výplň hlavního tlačítka' },
-          { name: '--color-red-d',    value: '#910606',              desc: 'Hover stav textových odkazů (line-through) a tmavý akcent' },
-          { name: '--color-red-d-40', value: 'rgba(145, 6, 6, 0.40)',desc: 'Poloprůhledný hover podklad interaktivních řádků a karet' },
-          { name: '--color-red',      value: '#DF1717',              desc: 'Primární interaktivní akcent, odkazy, sekundární tlačítka a zvýraznění klíčových slov' }
+          { name: '--color-white',    value: '#FFFFFF',              desc: 'Nadpisy h1–h6 (s volitelným zvýrazněním 2–4 slov v červené), tučný text v body, text v inputech a výplň hlavního tlačítka' },
+          { name: '--color-red-d',    value: '#910606',              desc: 'Tmavý akcent (rámeček) a základ hover podkladu' },
+          { name: '--color-red-d-40', value: 'rgba(145, 6, 6, 0.40)',desc: 'Poloprůhledný hover podklad odkazů, interaktivních řádků, karet a akordeonů' },
+          { name: '--color-red',      value: '#EB3535',              desc: 'Primární interaktivní akcent, odkazy, sekundární tlačítka, chyby a zvýraznění klíčových slov. Splňuje AA (4,5:1) na --color-black' }
         ]
       },
       {
         category: 'Písma',
         tokens: [
-          { name: '--font-body',      value: "'Geist', sans-serif",              desc: 'Písmo pro displejový nadpis h1, běžný odstavcový text (max 66ch) a spodní část CTA' },
-          { name: '--font-header',    value: "'Geist Mono', monospace",          desc: 'Písmo pro technické nadpisy h2–h6, hlavičky boxů, seznamy, navigaci a tlačítka' },
+          { name: '--font-body',      value: "'Geist', sans-serif",              desc: 'Písmo pro displejový nadpis h1, běžný odstavcový text (max 66ch), text seznamů a spodní část CTA' },
+          { name: '--font-header',    value: "'Geist Mono', monospace",          desc: 'Písmo pro technické nadpisy h2–h6, hlavičky boxů, číslice seznamů, navigaci a tlačítka' },
           { name: '--font-size-h1',   value: 'clamp(2.75rem, 8.33vw, 10rem)',    desc: 'Hlavní displejový nadpis (44px → 160px, Geist Light, řádkování 110 %)' },
           { name: '--font-size-h2',   value: 'clamp(2rem, 5vw, 6rem)',           desc: 'Nadpis sekce (32px → 96px, Geist Mono Light, řádkování 110 %)' },
           { name: '--font-size-h3',   value: 'clamp(1.75rem, 3.33vw, 4rem)',     desc: 'Technický nadpis (28px → 64px, Geist Mono ExtraLight, řádkování 110 %)' },
           { name: '--font-size-h4',   value: 'clamp(1.5rem, 2.5vw, 3rem)',       desc: 'Podnadpis / titulek decku (24px → 48px, Geist Mono Light, řádkování 110 %)' },
           { name: '--font-size-h5',   value: 'clamp(1.25rem, 1.67vw, 2rem)',     desc: 'Hlavičky boxů SBOX / VERBOX / HORBOX (20px → 32px, Geist Mono Regular, tracking +4 %)' },
-          { name: '--font-size-h6',   value: 'clamp(1.125rem, 1.25vw, 1.5rem)',  desc: 'Dílčí podnadpisy a položky seznamů (18px → 24px, Geist Mono Light, řádkování 130 %)' },
+          { name: '--font-size-h6',   value: 'clamp(1.125rem, 1.25vw, 1.5rem)',  desc: 'Dílčí podnadpisy a navigační seznamy (18px → 24px, Geist Mono Light, řádkování 130 %)' },
           { name: '--font-size-body', value: 'clamp(1rem, 1.25vw, 1.5rem)',      desc: 'Odstavcový text pro čtení (16px → 24px, Geist Regular, řádkování 130 %)' },
-          { name: '--font-size-micro',value: '0.875rem',                         desc: 'Popisky, navigace, tlačítka a metadata (14px, Geist Mono Regular, tracking +4 %)' }
+          { name: '--font-size-micro',value: '0.875rem',                         desc: 'Popisky, navigace, tlačítka, status badge, verze a metadata (14px, Geist Mono Regular, tracking +4 %)' }
         ]
       },
       {
         category: 'Spacing',
         tokens: [
-          { name: '--space-1',  value: '0.5rem',                        desc: '8px — Základní krok osmičkové mřížky, drobné mezery mezi ikonou a textem' },
-          { name: '--space-2',  value: '1rem',                          desc: '16px — Mezery mezi tlačítky, položkami seznamů, akordeonu a kompaktní padding' },
-          { name: '--space-3',  value: '1.5rem',                        desc: '24px — Minimální mezera pod h3–h6, vertikální padding hlaviček boxů a mezery v gridu' },
-          { name: '--space-4',  value: 'clamp(1.5rem, 2vw, 2rem)',      desc: '24px → 32px — Mezera mezi číslem sekce a nadpisem, vnitřní padding SBOX karet' },
-          { name: '--space-5',  value: 'clamp(1.5rem, 2.5vw, 2.5rem)',  desc: '24px → 40px — Minimální mezera pod h2, horizontální padding hlaviček boxů' },
-          { name: '--space-6',  value: 'clamp(1.5rem, 3vw, 3rem)',      desc: '24px → 48px — Vertikální rytmus sekcí a vnitřní padding těla SBOX' },
-          { name: '--space-7',  value: 'clamp(2rem, 3.5vw, 3.5rem)',    desc: '32px → 56px — Horizontální mezera mezi sloupci v HORBOX a rozestupy UI bloků' },
-          { name: '--space-8',  value: 'clamp(2rem, 4vw, 4rem)',        desc: '32px → 64px — Minimální mezera pod h1, vertikální rozestup položek ve VERBOX' },
-          { name: '--space-9',  value: 'clamp(2rem, 4.5vw, 4.5rem)',    desc: '32px → 72px — Horizontální vnitřní padding obsahu uvnitř VERBOX a HORBOX' },
-          { name: '--space-11', value: 'clamp(1.5rem, 5.5vw, 5.5rem)',  desc: '24px → 88px — Horizontální odsazení popisu sekce (.section-desc-wrap)' },
-          { name: '--space-12', value: 'clamp(3rem, 6vw, 6rem)',        desc: '48px → 96px — Vnější vertikální odsazení hlavního kontejneru a sekcí' }
+          { name: '--space-1',  value: '0.5rem',                                          desc: '8px — Základní krok osmičkové mřížky, drobné mezery mezi ikonou a textem' },
+          { name: '--space-2',  value: '1rem',                                            desc: '16px — Mezery mezi tlačítky, položkami seznamů, akordeonu a kompaktní padding' },
+          { name: '--space-3',  value: '1.5rem',                                          desc: '24px — Minimální mezera pod h3–h6, vertikální padding hlaviček boxů a mezery v gridu' },
+          { name: '--space-4',  value: 'round(clamp(1.5rem, 2vw, 2rem), 0.5rem)',         desc: '24px → 32px — Mezera mezi číslem sekce a nadpisem, padding těla compact SBOX' },
+          { name: '--space-5',  value: 'round(clamp(1.5rem, 2.5vw, 2.5rem), 0.5rem)',     desc: '24px → 40px — Minimální mezera pod h2, horizontální padding hlaviček boxů' },
+          { name: '--space-6',  value: 'round(clamp(1.5rem, 3vw, 3rem), 0.5rem)',         desc: '24px → 48px — Vertikální rytmus sekcí a padding těla spacious SBOX' },
+          { name: '--space-7',  value: 'round(clamp(2rem, 3.5vw, 3.5rem), 0.5rem)',       desc: '32px → 56px — Mezera mezi sloupci v HORBOX a rozestupy UI bloků' },
+          { name: '--space-8',  value: 'round(clamp(2rem, 4vw, 4rem), 0.5rem)',           desc: '32px → 64px — Minimální mezera pod h1, vertikální rozestup položek ve VERBOX' },
+          { name: '--space-9',  value: 'round(clamp(2rem, 4.5vw, 4.5rem), 0.5rem)',       desc: '32px → 72px — Horizontální vnitřní padding uvnitř HORBOX' },
+          { name: '--space-11', value: 'round(clamp(1.5rem, 5.5vw, 5.5rem), 0.5rem)',     desc: '24px → 88px — Horizontální odsazení popisu sekce (.section-desc-wrap)' },
+          { name: '--space-12', value: 'round(clamp(3rem, 6vw, 6rem), 0.5rem)',           desc: '48px → 96px — Vnější vertikální odsazení hlavního kontejneru a sekcí' }
+        ]
+      },
+      {
+        category: 'Sizes',
+        tokens: [
+          { name: '--cell-size', value: '4rem',                                    desc: '64px — Rohová buňka a minimální výška topbaru / bottombaru (včetně rámečku)' },
+          { name: '--mark-size', value: '2rem',                                    desc: '32px — Velikost rohových ikon' },
+          { name: '--rail-size', value: 'round(calc(var(--mark-size) * 2 / 3), 0.5rem)', desc: '24px — Výška všech barcode / PDF417 railů: o třetinu menší než rohová ikona, zarovnaná na 8px škálu' }
         ]
       },
       {
         category: 'Blur',
         tokens: [
-          { name: '--blur-m',  value: '1.25rem',           desc: '20px — Standardní webový backdrop blur pro lišty, karty a boxy (pouze web, nikdy PDF/posty)' },
-          { name: '--blur-bg', value: 'rgba(0, 0, 0, 0.5)',desc: 'Poloprůhledný černý podklad párovaný s backdrop-filter: blur(var(--blur-m))' }
+          { name: '--blur-m',  value: '1.25rem',               desc: '20px — Standardní webový backdrop blur pro lišty, karty a boxy (pouze web, nikdy PDF/posty)' },
+          { name: '--blur-bg', value: 'rgba(18, 18, 18, 0.5)', desc: 'Poloprůhledný podklad z --color-black párovaný s backdrop-filter: blur(var(--blur-m))' }
         ]
       },
       {
         category: 'Border Width',
         tokens: [
-          { name: '--border-width-thin',  value: '1px', desc: 'Výchozí tloušťka rámečků, oddělovačů a mřížky na webu' },
-          { name: '--border-width-thick', value: '2px', desc: 'Tloušťka rámečků ve slide decku (1920 × 1080) a tiskových výstupech' }
+          { name: '--border-width-thin', value: '1px', desc: 'Jediná tloušťka čar: rámečky, oddělovače a mřížka všude (web, tisk i decky)' }
         ]
       },
       {
         category: 'Border Radius',
         tokens: [
-          { name: '--radius-none', value: '0px',   desc: 'Povinné ostré rohy pro všechny pasivní kontejnery, karty, boxy, akordeony a rámy' },
-          { name: '--radius-pill', value: '999px', desc: 'Plné zaoblení vyhrazené výhradně pro interaktivní tlačítka a kruhové ovládací šipky' }
+          { name: '--radius-none', value: '0px',   desc: 'Povinné ostré rohy pro všechny pasivní kontejnery, karty, boxy, akordeony, status badge a rámy' },
+          { name: '--radius-pill', value: '999px', desc: 'Výchozí zaoblení interaktivních tlačítek a kruhových ovládacích šipek (hranatá varianta jen na výslovné zadání)' }
         ]
       }
     ];
@@ -677,8 +1120,11 @@
       }
     }
 
-    loadMarkdownFile('./DESIGN.md', 'raw-markdown-display', 'Unable to load ./DESIGN.md via fetch.').then(txt => {
-      designMdContent = txt;
+    /* DESIGN.md is embedded in this page (see #design-md-src), so it works without fetch / from file:// */
+    designMdContent = document.getElementById('design-md-src').textContent.replace(/^\n/, '');
+    document.getElementById('raw-markdown-display').textContent = designMdContent;
+    document.querySelectorAll('a[download="DESIGN.md"]').forEach(a => {
+      a.href = URL.createObjectURL(new Blob([designMdContent], { type: 'text/markdown' }));
     });
 
     loadMarkdownFile(
@@ -766,8 +1212,8 @@
 
     const COLOR_ROWS = [
       [
-        { name: 'RED',    token: '--color-red',    hex: '#DF1717', textColor: '#000000', role: 'Interactive (passive)' },
-        { name: 'RED-D',  token: '--color-red-d',  hex: '#910606', textColor: '#FFFFFF', role: 'Interactive (hover)' }
+        { name: 'RED',    token: '--color-red',    hex: '#EB3535', textColor: '#000000', role: 'Interactive (passive) · AA on black' },
+        { name: 'RED-D',  token: '--color-red-d',  hex: '#910606', textColor: '#FFFFFF', role: 'Interactive (hover tint, border)' }
       ],
       [
         { name: 'WHITE',  token: '--color-white',  hex: '#FFFFFF', textColor: '#000000', role: 'Headers / Main button' },
@@ -775,8 +1221,12 @@
         { name: 'GREY',   token: '--color-grey',   hex: '#808080', textColor: '#000000', role: 'Labels / Eyebrows' }
       ],
       [
-        { name: 'GREY-D', token: '--color-grey-d', hex: '#424242', textColor: '#FFFFFF', role: 'Borders / Lines' },
-        { name: 'BLACK',  token: '--color-black',  hex: '#000000', textColor: '#FFFFFF', role: 'Background' }
+        { name: 'GREY-D',  token: '--color-grey-d',  hex: '#424242', textColor: '#FFFFFF', role: 'Frames around boxes / decoration' },
+        { name: 'BLACK-L', token: '--color-black-l', hex: '#1F1F1F', textColor: '#FFFFFF', role: 'Background lines / disabled fill' }
+      ],
+      [
+        { name: 'BLACK',   token: '--color-black',   hex: '#121212', textColor: '#FFFFFF', role: 'Canvas / darkest background' },
+        { name: 'BLACK-D', token: '--color-black-d', hex: '#000000', textColor: '#FFFFFF', role: 'Foreground on buttons only' }
       ]
     ];
 
@@ -839,7 +1289,7 @@
       const chip = document.createElement('div');
       chip.className = 'color-chip';
       const upperHex = item.hex.toUpperCase();
-      const borderCol = upperHex === '#000000' ? '#424242' : upperHex;
+      const borderCol = ['#000000', '#121212', '#1F1F1F'].includes(upperHex) ? '#424242' : upperHex;
       chip.style.setProperty('--chip-color', borderCol);
 
       const rgbStr = formatRgb(upperHex);
@@ -867,37 +1317,37 @@
 
     const TYPOGRAPHY = [
       {
-        role: 'H1 · GEIST LIGHT · clamp(2.75rem, 8.33vw, 10rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H1 · GEIST LIGHT · clamp(2.75rem, 8.33vw, 10rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#EB3535)',
         sampleHtml: 'CHANGE THE <span class="kw-red">GAME</span>',
         cssCopy: "font-family: var(--font-body); font-weight: 300; font-size: var(--font-size-h1); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);",
         previewStyle: "font-family: var(--font-body); font-weight: 300; font-size: var(--font-size-h1); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
       },
       {
-        role: 'H2 · GEIST MONO LIGHT · clamp(2rem, 5vw, 6rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H2 · GEIST MONO LIGHT · clamp(2rem, 5vw, 6rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#EB3535)',
         sampleHtml: 'CHANGE THE <span class="kw-red">GAME</span> <span style="color:var(--color-grey);">↘</span>',
         cssCopy: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h2); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);",
         previewStyle: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h2); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
       },
       {
-        role: 'H3 · GEIST MONO EXTRALIGHT · clamp(1.75rem, 3.33vw, 4rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H3 · GEIST MONO EXTRALIGHT · clamp(1.75rem, 3.33vw, 4rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#EB3535)',
         sampleHtml: 'CHANGE THE <span class="kw-red">GAME</span>',
         cssCopy: "font-family: var(--font-header); font-weight: 200; font-size: var(--font-size-h3); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);",
         previewStyle: "font-family: var(--font-header); font-weight: 200; font-size: var(--font-size-h3); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
       },
       {
-        role: 'H4 · GEIST MONO LIGHT · clamp(1.5rem, 2.5vw, 3rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H4 · GEIST MONO LIGHT · clamp(1.5rem, 2.5vw, 3rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#EB3535)',
         sampleHtml: 'CHANGE THE <span class="kw-red">GAME</span>',
         cssCopy: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h4); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);",
         previewStyle: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h4); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
       },
       {
-        role: 'H5 · GEIST MONO REGULAR · clamp(1.25rem, 1.67vw, 2rem) · 110% LINE · +4% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H5 · GEIST MONO REGULAR · clamp(1.25rem, 1.67vw, 2rem) · 110% LINE · +4% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#EB3535)',
         sampleHtml: 'CHANGE THE <span class="kw-red">GAME</span>',
         cssCopy: "font-family: var(--font-header); font-weight: 400; font-size: var(--font-size-h5); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-white);",
         previewStyle: "font-family: var(--font-header); font-weight: 400; font-size: var(--font-size-h5); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-white);"
       },
       {
-        role: 'H6 · GEIST MONO LIGHT · clamp(1.125rem, 1.25vw, 1.5rem) · 130% LINE · +1% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H6 · GEIST MONO LIGHT · clamp(1.125rem, 1.25vw, 1.5rem) · 130% LINE · +1% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#EB3535)',
         sampleHtml: 'WE DELIVER CHANGE IN <span class="kw-red">COMPANIES</span>',
         cssCopy: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h6); line-height: 1.3; letter-spacing: 0.01em; text-transform: uppercase; color: var(--color-white);",
         previewStyle: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h6); line-height: 1.3; letter-spacing: 0.01em; text-transform: uppercase; color: var(--color-white);"
@@ -947,6 +1397,18 @@
     const assetArrowSmall = SVG_ASSETS.find(a => a.id === 'com-arrow-small');
     const assetRadio = SVG_ASSETS.find(a => a.id === 'com-radio');
     const assetRadioActive = SVG_ASSETS.find(a => a.id === 'com-radio-active');
+
+    /* Category icons inside compact SBOX tabs */
+    /* Inlined: these four icons live in the landing repo, not in ./svgs/ of this repo */
+    const INLINE_BOX_ICONS = {"com-icon-crown": "<svg width=\"16\" height=\"14\" viewBox=\"0 0 16 14\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M14.2099 13.1092C14.2099 13.3974 14.157 13.607 13.9969 13.7642C13.8366 13.9215 13.6223 14 13.3284 14H2.67156C2.37773 14 2.16339 13.9215 2.00312 13.7642C1.84306 13.607 1.79013 13.3973 1.7901 13.1092V12.244H14.2099V13.1092Z\" fill=\"#CF1717\"/>\n<path d=\"M11.1123 5.24347L16 0.890802L14.2099 10.4869H1.7901L0 0.890802L4.88771 5.24347L8.01359 0L11.1123 5.24347Z\" fill=\"#CF1717\"/>\n</svg>", "com-icon-gear": "<svg width=\"16\" height=\"17\" viewBox=\"0 0 16 17\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M9.67 0C9.77642 0.000181757 9.8564 0.0550269 9.93628 0.110047C10.0164 0.16523 10.0699 0.275923 10.07 0.386287L10.3634 2.59396C10.8174 2.7871 11.2985 3.09098 11.7525 3.44963L13.8099 2.59396C13.9166 2.53896 13.9967 2.5664 14.1034 2.59396C14.2102 2.62156 14.2636 2.67736 14.2903 2.76016L15.9467 5.71233C16.0002 5.82272 16 5.93385 16 6.01665C15.9998 6.09935 15.9462 6.20915 15.8663 6.29176L14.1566 7.67184C14.1566 7.97522 14.1838 8.25118 14.1838 8.49944C14.1838 8.74774 14.1833 9.05163 14.1566 9.35511L15.8663 10.7352C15.9464 10.818 16 10.9286 16 11.0114C16 11.0941 16 11.2044 15.9467 11.3146L14.2903 14.2398C14.2636 14.3226 14.2102 14.4054 14.1034 14.433C13.9967 14.4605 13.9166 14.4611 13.8099 14.406L11.7525 13.5773C11.3251 13.9084 10.8442 14.1853 10.3634 14.406L10.07 16.6407C10.07 16.7511 10.0164 16.8617 9.93628 16.9169C9.85633 16.9719 9.7765 16.9999 9.67 17H6.35718C6.25043 17 6.14381 16.972 6.06372 16.9169C5.98358 16.8617 5.95612 16.7511 5.95612 16.6407L5.66266 14.406C5.20857 14.2129 4.72771 13.9361 4.27362 13.5773L2.21724 14.406C2.1104 14.4612 2.02954 14.4606 1.9227 14.433C1.81622 14.4052 1.76242 14.3225 1.73575 14.2398L0.0532573 11.3146C-2.04404e-05 11.2044 3.95589e-08 11.0941 6.24349e-09 11.0114C6.24349e-09 10.9286 0.0535529 10.818 0.133687 10.7352L1.86944 9.35511C1.86942 9.05164 1.84335 8.74773 1.84335 8.49944C1.84335 8.25118 1.84274 7.97522 1.86944 7.67184L0.133687 6.29176C0.053772 6.20915 0.000207773 6.09934 6.24349e-09 6.01665C6.24349e-09 5.93385 -0.000165198 5.82272 0.0532573 5.71233L1.73575 2.76016C1.76243 2.67748 1.81615 2.6216 1.9227 2.59396C2.02954 2.56636 2.1104 2.53877 2.21724 2.59396L4.27362 3.44963C4.7277 3.09089 5.20858 2.78714 5.66266 2.59396L5.95612 0.386287C5.95613 0.275923 5.9836 0.16523 6.06372 0.110047C6.14379 0.0549478 6.25051 3.28378e-05 6.35718 0H9.67ZM8.01359 5.51919C7.21225 5.51919 6.51705 5.82339 5.95612 6.40293C5.39559 6.98227 5.1291 7.67195 5.129 8.49944C5.129 9.3273 5.39526 10.0456 5.95612 10.6251C6.51705 11.2047 7.21225 11.4808 8.01359 11.4808C8.81483 11.4808 9.483 11.2046 10.0439 10.6251C10.6048 10.0456 10.8982 9.3273 10.8982 8.49944C10.8981 7.67194 10.6044 6.98227 10.0439 6.40293C9.483 5.82345 8.81483 5.51924 8.01359 5.51919Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#CF1717\"/>\n</svg>", "com-icon-tool": "<svg width=\"16\" height=\"15\" viewBox=\"0 0 16 15\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M16 13.2447L14.2903 15L9.45588 10.1594L11.1655 8.40416L16 13.2447Z\" fill=\"#CF1717\"/>\n<path d=\"M6.30392 0C6.97167 1.64857e-05 7.5328 0.2394 8.01359 0.691509L6.30392 2.41974L7.45275 3.5636L6.86475 4.122L8.30704 5.55804L9.8026 4.043C9.69575 3.77705 9.64283 3.48403 9.64282 3.1383C9.64282 2.34056 9.90979 1.7023 10.4439 1.14386C10.978 0.585458 11.6458 0.319341 12.447 0.319241C12.9278 0.319241 13.3555 0.425718 13.7295 0.638482L11.5927 2.81906L12.7948 4.01594L14.9316 1.86134C15.172 2.23367 15.2783 2.65958 15.2783 3.1383C15.2783 3.93615 15.0382 4.60084 14.4773 5.13275C13.9163 5.66464 13.2483 5.95736 12.447 5.95736C12.1001 5.95732 11.8063 5.90453 11.5394 5.79828L2.32376 14.947L0.614089 13.2447L6.59738 7.2603L5.18226 5.82425L4.59425 6.38266L3.41933 5.26585V7.57954L2.83133 8.13794L0 5.26585L0.560831 4.6804H2.83133L1.70967 3.5636L4.59425 0.691509C5.07506 0.239385 5.63614 0 6.30392 0Z\" fill=\"#CF1717\"/>\n</svg>", "com-icon-coffee": "<svg width=\"16\" height=\"14\" viewBox=\"0 0 16 14\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M14.424 14H0V12.4206H14.424V14Z\" fill=\"#CF1717\"/>\n<path d=\"M14.424 0C14.8514 0 15.1991 0.154885 15.5196 0.465403C15.8401 0.775897 16 1.13852 16 1.57837V3.90749C16 4.32152 15.8401 4.65834 15.5196 4.96886C15.1991 5.27937 14.8514 5.43427 14.424 5.43427H12.7948V7.76339C12.7947 8.64297 12.5009 9.36733 11.8601 9.98827C11.219 10.6093 10.4971 10.8938 9.61565 10.8938H4.80837C3.90019 10.8938 3.15177 10.6093 2.5107 9.98827C1.86986 9.36732 1.57603 8.643 1.57598 7.76339V0H14.424ZM12.7948 3.90749H14.424V1.57837H12.7948V3.90749Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\" fill=\"#CF1717\"/>\n</svg>"};
+    document.querySelectorAll('[data-box-icon]').forEach(slot => {
+      const raw = INLINE_BOX_ICONS[slot.dataset.boxIcon];
+      if (!raw) return;
+      slot.innerHTML = raw
+        .replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"')
+        .replace(/<svg width="\d+" height="\d+"/, '<svg');
+      if (slot.firstElementChild) slot.firstElementChild.classList.add('svg-inline');
+    });
 
     /* Outer Chrome Slots */
     mountSvg(document.getElementById('slot-tl'), assetLogo);
@@ -1056,6 +1518,21 @@
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         panel.hidden = !willOpen;
         mountSvg(radioSlot, willOpen ? assetRadioActive : assetRadio);
+      });
+    });
+
+    /* Interactive Demo Arrow Accordion (indicator right, header border only) */
+    document.querySelectorAll('#ui-demo-accordion-arrow .acc-arrow-head').forEach(head => {
+      head.addEventListener('click', () => {
+        const item = head.parentElement;
+        const body = item.querySelector('.acc-arrow-body');
+        const ind = head.querySelector('.acc-arrow-ind');
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        item.classList.remove('is-hover-demo');
+        head.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        body.hidden = !willOpen;
+        ind.textContent = willOpen ? '↑' : '↓';
       });
     });
 
