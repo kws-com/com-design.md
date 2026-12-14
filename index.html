@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DESIGN.MD v0.9 — Court of Moravia</title>
+  <title>DESIGN.MD v0.10 — Court of Moravia</title>
   <meta name="description" content="Design system tokens, brand marks, UI components, and LLM specification for Court of Moravia." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,13 +63,13 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn" id="copy-design-md-hero">
+          <button type="button" class="btn btn--cta" id="copy-design-md-hero">
             Copy DESIGN.MD for LLMs
           </button>
-          <button type="button" class="btn btn--side" id="download-all-fonts">
+          <button type="button" class="btn" id="download-all-fonts">
             Stáhnout fonty
           </button>
-          <a href="./DESIGN.md" download="DESIGN.md" class="btn btn--side">
+          <a href="./DESIGN.md" download="DESIGN.md" class="btn">
             Download DESIGN.md
           </a>
         </div>
@@ -89,8 +89,8 @@
             </p>
           </div>
           <div class="hero-actions">
-            <a class="btn" href="https://kws-com.github.io/com-design.md/signature">/signature</a>
-            <a class="btn" href="https://kws-com.github.io/com-design.md/business-card">/business-card</a>
+            <a class="btn" href="/signature">/signature</a>
+            <a class="btn" href="/business-card">/business-card</a>
           </div>
         </div>
       </section>
@@ -174,7 +174,7 @@
           <div class="shapes-subsection">
             <div class="shapes-subhead">
               <h3>Controls</h3>
-              <p><code>arrow-big</code> navigates large sections and pages; <code>arrow-small</code> rotates as needed for intra-component controls; <code>radio</code> tracks progress and is the indicator of the radio accordion (hover changes color only).</p>
+              <p><code>arrow-big</code> navigates large sections and pages; <code>arrow-small</code> (chevron) rotates as needed for intra-component controls; both arrows are glyphs only, drawn inside a square control that becomes a circle on hover; <code>radio</code> is a diamond that tracks progress and is the indicator of the radio accordion (hover changes color only).</p>
             </div>
             <div class="marks-grid" id="shapes-controls"></div>
           </div>
@@ -202,7 +202,7 @@
         <div class="accordion-panel">
           <div class="section-desc-wrap">
             <p class="section-desc">
-              Web UI swatches: passive containers remain sharp (<code>0px</code>) with <code>--blur-bg</code> and <code>blur(--blur-m)</code>, while interactive buttons and directional arrow controls are pill-rounded (<code>999px</code>) by default so they look clickable at first glance. A square (<code>0px</code>) button variant exists for places that explicitly ask for it.
+              Web UI swatches: passive containers remain sharp (<code>0px</code>) with <code>--blur-bg</code> and <code>blur(--blur-m)</code>, while interactive controls are square at rest and become round on hover: rectangular buttons turn into a pill (<code>--radius-pill</code>, half the button height), square icon controls (chevrons, the accordion arrow) turn into a circle. Radio indicators are diamonds. Touch devices have no hover and simply show the square form.
             </p>
           </div>
 
@@ -247,7 +247,7 @@
                   </div>
                   <div class="chrome-center chrome-center--bottom">
                     <div class="footer-edge-slot footer-edge-slot--barcode" id="demo-chrome-barcode"></div>
-                    <span class="version-label">v0.9 2026-12-09</span>
+                    <span class="version-label">v0.10 2026-12-14</span>
                   </div>
                   <div class="chrome-end chrome-end--br">
                     <div class="corner-svg-slot" id="demo-chrome-br"></div>
@@ -261,7 +261,7 @@
             <div class="ui-unit">
               <div class="ui-unit-head">
                 <h3 class="ui-unit-title">Links &amp; Buttons</h3>
-                <p class="ui-unit-note">Default vs. Hover · pill is the default shape, square only where specified · labels Geist Mono Bold 700</p>
+                <p class="ui-unit-note">Rest vs. Hover · square at rest, pill (buttons) or circle (icon controls) on hover · labels Geist Mono Bold 700</p>
               </div>
               <div class="control-swatches-stack">
                 <div class="control-swatch-pair">
@@ -275,84 +275,75 @@
                   </div>
                 </div>
 
-                <h4 class="ui-subhead">Pill · default</h4>
+                <h4 class="ui-subhead">Button · square at rest, pill on hover</h4>
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn">Promluvme si</button></div>
-                    <div class="control-swatch-meta"><span>Main · Default</span><span>bg: white · fg: black-d</span></div>
+                    <div class="control-swatch-preview"><button type="button" class="btn">Ozvěte se mi</button></div>
+                    <div class="control-swatch-meta"><span>Button · Rest</span><span>bg: red 15% · border+fg: red · radius 0</span></div>
                   </div>
                   <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn preview-btn-main-hover">Promluvme si</button></div>
-                    <div class="control-swatch-meta"><span>Main · Hover</span><span>bg: black · border+fg: white</span></div>
-                  </div>
-                  <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--side">Ozvěte se mi</button></div>
-                    <div class="control-swatch-meta"><span>Alt · Default</span><span>bg: red · fg: black-d</span></div>
-                  </div>
-                  <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--side preview-btn-sec-hover">Ozvěte se mi</button></div>
-                    <div class="control-swatch-meta"><span>Alt · Hover</span><span>bg: black · border+fg: red</span></div>
+                    <div class="control-swatch-preview"><button type="button" class="btn is-hover-demo">Ozvěte se mi</button></div>
+                    <div class="control-swatch-meta"><span>Button · Hover</span><span>bg: red · fg: black-d · radius pill</span></div>
                   </div>
                 </div>
 
-                <h4 class="ui-subhead">Square · only where specified</h4>
+                <h4 class="ui-subhead">CTA · the one main action of a page</h4>
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--square">Promluvme si</button></div>
-                    <div class="control-swatch-meta"><span>Main · Default</span><span>bg: white · fg: black-d</span></div>
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--cta">Promluvme si</button></div>
+                    <div class="control-swatch-meta"><span>CTA · Rest</span><span>bg: none · border+fg: white · radius 0</span></div>
                   </div>
                   <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--square preview-btn-main-hover">Promluvme si</button></div>
-                    <div class="control-swatch-meta"><span>Main · Hover</span><span>bg: black · border+fg: white</span></div>
-                  </div>
-                  <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--side btn--square">Ozvěte se mi</button></div>
-                    <div class="control-swatch-meta"><span>Alt · Default</span><span>bg: red · fg: black-d</span></div>
-                  </div>
-                  <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--side btn--square preview-btn-sec-hover">Ozvěte se mi</button></div>
-                    <div class="control-swatch-meta"><span>Alt · Hover</span><span>bg: black · border+fg: red</span></div>
+                    <div class="control-swatch-preview"><button type="button" class="btn btn--cta is-hover-demo">Promluvme si</button></div>
+                    <div class="control-swatch-meta"><span>CTA · Hover</span><span>bg: white · fg: black-d · radius pill</span></div>
                   </div>
                 </div>
 
-                <h4 class="ui-subhead">Disabled · both shapes</h4>
+                <h4 class="ui-subhead">Icon controls · square at rest, circle on hover</h4>
+                <div class="control-swatch-pair">
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview" style="gap: var(--space-2);">
+                      <button type="button" class="icon-btn" id="demo-icon-chevron" aria-label="Next"></button>
+                      <button type="button" class="icon-btn" id="demo-icon-arrow" aria-label="Down">↓</button>
+                    </div>
+                    <div class="control-swatch-meta"><span>Icon control · Rest</span><span>32px square · bg: red 15% · border+fg: red</span></div>
+                  </div>
+                  <div class="control-swatch">
+                    <div class="control-swatch-preview" style="gap: var(--space-2);">
+                      <button type="button" class="icon-btn is-hover-demo" id="demo-icon-chevron-hover" aria-label="Next"></button>
+                      <button type="button" class="icon-btn is-hover-demo" aria-label="Down">↓</button>
+                    </div>
+                    <div class="control-swatch-meta"><span>Icon control · Hover</span><span>bg: red · fg: black-d · radius circle</span></div>
+                  </div>
+                </div>
+
+                <h4 class="ui-subhead">Disabled · no hover, no morph</h4>
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
                     <div class="control-swatch-preview"><button type="button" class="btn" disabled>Zkopírovat</button></div>
-                    <div class="control-swatch-meta"><span>Pill · Disabled</span><span>bg: black-l · fg: grey</span></div>
-                  </div>
-                  <div class="control-swatch">
-                    <div class="control-swatch-preview"><button type="button" class="btn btn--square" disabled>Zkopírovat</button></div>
-                    <div class="control-swatch-meta"><span>Square · Disabled</span><span>border = bg · not-allowed</span></div>
+                    <div class="control-swatch-meta"><span>Disabled</span><span>bg: black-l · fg: grey · border = bg · not-allowed</span></div>
                   </div>
                 </div>
 
-                <h4 class="ui-subhead">Toggle · square state control</h4>
+                <h4 class="ui-subhead">Toggle · square state control, never morphs</h4>
                 <div class="control-swatch-pair">
                   <div class="control-swatch">
                     <div class="control-swatch-preview" style="gap: var(--space-1);">
-                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">B</button>
-                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">I</button>
-                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">↗</button>
-                      <button type="button" class="btn btn--square btn--toggle is-on" aria-pressed="true">A</button>
+                      <button type="button" class="btn btn--toggle is-on" aria-pressed="true">B</button>
+                      <button type="button" class="btn btn--toggle is-on" aria-pressed="true">I</button>
+                      <button type="button" class="btn btn--toggle is-on" aria-pressed="true">↗</button>
+                      <button type="button" class="btn btn--toggle is-on" aria-pressed="true">A</button>
                     </div>
                     <div class="control-swatch-meta"><span>Toggle · On</span><span>bg: red · icon: black-d</span></div>
                   </div>
                   <div class="control-swatch">
                     <div class="control-swatch-preview" style="gap: var(--space-1);">
-                      <button type="button" class="btn btn--square btn--toggle" aria-pressed="false">B</button>
-                      <button type="button" class="btn btn--square btn--toggle" aria-pressed="false">I</button>
-                      <button type="button" class="btn btn--square btn--toggle" aria-pressed="false">↗</button>
-                      <button type="button" class="btn btn--square btn--toggle" aria-pressed="false">A</button>
+                      <button type="button" class="btn btn--toggle" aria-pressed="false">B</button>
+                      <button type="button" class="btn btn--toggle" aria-pressed="false">I</button>
+                      <button type="button" class="btn btn--toggle" aria-pressed="false">↗</button>
+                      <button type="button" class="btn btn--toggle" aria-pressed="false">A</button>
                     </div>
-                    <div class="control-swatch-meta"><span>Toggle · Off</span><span>border: red · fg: red · bg: red 40%</span></div>
-                  </div>
-                  <div class="control-swatch">
-                    <div class="control-swatch-preview" style="gap: var(--space-4);">
-                      <button type="button" class="btn" id="focus-demo-pill">Focus</button>
-                      <button type="button" class="btn btn--square" id="focus-demo-square">Focus</button>
-                    </div>
-                    <div class="control-swatch-meta"><span>Focus ring</span><span>#9EC4FA · 2px · offset 2px · square</span></div>
+                    <div class="control-swatch-meta"><span>Toggle · Off</span><span>border: red · fg: red · bg: red 15%</span></div>
                   </div>
                 </div>
               </div>
@@ -541,11 +532,11 @@
               </div>
             </div>
 
-            <!-- Quote Carousel (Framed + Clean arrow-small + Pill Position Dots) -->
+            <!-- Quote Carousel (Framed + arrow-small in square controls + Diamond Position Dots) -->
             <div class="ui-unit">
               <div class="ui-unit-head">
                 <h3 class="ui-unit-title">Quote Carousel</h3>
-                <p class="ui-unit-note">Centered quote + arrow-small controls + pill position indicators</p>
+                <p class="ui-unit-note">Centered quote + arrow-small in square controls (circle on hover) + diamond position indicators</p>
               </div>
               <div class="ui-framed-center">
                 <div class="demo-carousel">
@@ -590,7 +581,7 @@
                     <label for="demo-contact-input" class="demo-minimal-label">Nebo nám nechte kontakt</label>
                     <input id="demo-contact-input" type="text" class="demo-minimal-input" placeholder="E-MAIL NEBO TELEFON" />
                   </div>
-                  <button type="submit" class="btn btn--side">Ozvěte se mi</button>
+                  <button type="submit" class="btn">Ozvěte se mi</button>
                 </form>
                 <form class="demo-minimal-form" onsubmit="event.preventDefault();">
                   <div class="demo-minimal-field is-error">
@@ -598,7 +589,7 @@
                     <input id="demo-contact-error" type="text" class="demo-minimal-input" value="jana@" />
                     <span class="demo-minimal-error">Neplatný e-mail nebo telefon</span>
                   </div>
-                  <button type="submit" class="btn btn--side" disabled>Ozvěte se mi</button>
+                  <button type="submit" class="btn" disabled>Ozvěte se mi</button>
                 </form>
               </div>
             </div>
@@ -680,7 +671,7 @@
               <span class="code-filename">REASONING.md</span>
               <div class="code-actions">
                 <button type="button" class="btn" id="copy-reasoning-btn">Copy Markdown</button>
-                <a href="./REASONING.md" download="REASONING.md" class="btn btn--side">Download .md</a>
+                <a href="./REASONING.md" download="REASONING.md" class="btn">Download .md</a>
               </div>
             </div>
             <pre class="code-block" id="reasoning-markdown-display">Loading REASONING.md...</pre>
@@ -695,7 +686,7 @@
           <h2 class="section-title">DESIGN.<span class="kw-red">MD</span><span class="arrow-glyph" aria-hidden="true">↘</span></h2>
           <div class="section-desc-wrap">
             <p class="section-desc">
-              Machine-readable design system specification (v0.9) loaded from <code>./DESIGN.md</code>, ready to paste directly into LLM system prompts.
+              Machine-readable design system specification (v0.10) loaded from <code>./DESIGN.md</code>, ready to paste directly into LLM system prompts.
             </p>
           </div>
         </div>
@@ -705,7 +696,7 @@
             <span class="code-filename">DESIGN.md</span>
             <div class="code-actions">
               <button type="button" class="btn" id="copy-design-md-panel">Copy Markdown</button>
-              <a href="./DESIGN.md" download="DESIGN.md" class="btn btn--side">Download .md</a>
+              <a href="./DESIGN.md" download="DESIGN.md" class="btn">Download .md</a>
             </div>
           </div>
           <pre class="code-block" id="raw-markdown-display">Loading DESIGN.md...</pre>
@@ -725,7 +716,7 @@
         <div class="barcode-long-wrap" id="footer-barcode-long"></div>
         <div class="barcode-short-wrap" id="footer-barcode-short"></div>
       </div>
-      <span class="version-label">v0.9 2026-12-09</span>
+      <span class="version-label">v0.10 2026-12-14</span>
     </div>
 
     <div class="chrome-end chrome-end--br">
@@ -778,16 +769,17 @@
       {
         category: 'Barvy',
         tokens: [
-          { name: '--color-black-d',  value: '#000000',              desc: 'Pouze popředí: text a ikony na vyplněných tlačítkách. Nikdy pozadí' },
+          { name: '--color-black-d',  value: '#000000',              desc: 'Pouze popředí: text a ikony na vyplněných tlačítkách (hover, zapnutý toggle). Nikdy pozadí' },
           { name: '--color-black',    value: '#121212',              desc: 'Nejtmavší pozadí a hlavní plátno' },
           { name: '--color-black-l',  value: '#1F1F1F',              desc: 'Čáry v pozadí rámu (topbar, bottombar, rohové buňky) a výplň disabled tlačítka' },
           { name: '--color-grey-d',   value: '#424242',              desc: 'Rámečky kolem SBOX / VERBOX / HORBOX, akordeonů a karet, dekorativní SVG, oddělovače, čára pod inputem a placeholdery' },
           { name: '--color-grey',     value: '#808080',              desc: 'Sekundární popisky, status badge, číslice v seznamech, verze a koncová šipka ↘ u nadpisů' },
           { name: '--color-grey-l',   value: '#EBE7E0',              desc: 'Primární barva běžného textu (body) a světlých neutrálních povrchů' },
-          { name: '--color-white',    value: '#FFFFFF',              desc: 'Nadpisy h1–h6 (s volitelným zvýrazněním 2–4 slov v červené), tučný text v body, text v inputech a výplň hlavního tlačítka' },
+          { name: '--color-white',    value: '#FFFFFF',              desc: 'Nadpisy h1–h6 (s volitelným zvýrazněním 2–4 slov v červené), tučný text v body, text v inputech a obrys i hover výplň CTA tlačítka' },
           { name: '--color-red-d',    value: '#910606',              desc: 'Tmavý akcent (rámeček) a základ hover podkladu' },
           { name: '--color-red-d-40', value: 'rgba(145, 6, 6, 0.40)',desc: 'Poloprůhledný hover podklad odkazů, interaktivních řádků, karet a akordeonů' },
-          { name: '--color-red',      value: '#DF1717',              desc: 'Primární interaktivní akcent, odkazy, sekundární tlačítka, chyby a zvýraznění klíčových slov. 3,8:1 na --color-black, viz pravidlo Red usage' }
+          { name: '--color-red-15',   value: 'rgba(223, 23, 23, 0.15)', desc: 'Výplň tlačítek v klidovém stavu, ovládacích ikon a vypnutého toggle' },
+          { name: '--color-red',      value: '#DF1717',              desc: 'Primární interaktivní akcent, odkazy, obrys a text tlačítek, hover výplň, chyby a zvýraznění klíčových slov. 3,8:1 na --color-black, viz pravidlo Red usage' }
         ]
       },
       {
@@ -797,7 +789,7 @@
           { name: '--font-header',    value: "'Geist Mono', monospace",          desc: 'Písmo pro technické nadpisy h2–h6, hlavičky boxů, číslice seznamů, navigaci a tlačítka' },
           { name: '--font-size-h1',   value: 'clamp(2.75rem, 8.33vw, 10rem)',    desc: 'Hlavní displejový nadpis (44px → 160px, Geist Light, řádkování 110 %)' },
           { name: '--font-size-h2',   value: 'clamp(2rem, 5vw, 6rem)',           desc: 'Nadpis sekce (32px → 96px, Geist Mono Light, řádkování 110 %)' },
-          { name: '--font-size-h3',   value: 'clamp(1.75rem, 3.33vw, 4rem)',     desc: 'Technický nadpis (28px → 64px, Geist Mono ExtraLight, řádkování 110 %)' },
+          { name: '--font-size-h3',   value: 'clamp(1.75rem, 3.33vw, 4rem)',     desc: 'Technický nadpis (28px → 64px, Geist Mono Light, řádkování 110 %)' },
           { name: '--font-size-h4',   value: 'clamp(1.5rem, 2.5vw, 3rem)',       desc: 'Podnadpis / titulek decku (24px → 48px, Geist Mono Light, řádkování 110 %)' },
           { name: '--font-size-h5',   value: 'clamp(1.25rem, 1.67vw, 2rem)',     desc: 'Hlavičky boxů SBOX / VERBOX / HORBOX (20px → 32px, Geist Mono Regular, tracking +4 %)' },
           { name: '--font-size-h6',   value: 'clamp(1.125rem, 1.25vw, 1.5rem)',  desc: 'Dílčí podnadpisy a navigační seznamy (18px → 24px, Geist Mono Light, řádkování 130 %)' },
@@ -826,7 +818,8 @@
         tokens: [
           { name: '--cell-size', value: '4rem',                                    desc: '64px — Rohová buňka a minimální výška topbaru / bottombaru (včetně rámečku)' },
           { name: '--mark-size', value: '2rem',                                    desc: '32px — Velikost rohových ikon' },
-          { name: '--rail-size', value: 'calc(var(--mark-size) - 0.5rem)', desc: '24px — Výška všech barcode / PDF417 railů, vodorovných i bočních: vždy o 8px menší než rohová ikona' }
+          { name: '--rail-size', value: 'calc(var(--mark-size) - 0.5rem)', desc: '24px — Výška všech barcode / PDF417 railů, vodorovných i bočních: vždy o 8px menší než rohová ikona' },
+          { name: '--button-height', value: '3rem',                             desc: '48px — Výška tlačítka; polovina určuje poloměr pillu při hoveru' }
         ]
       },
       {
@@ -846,7 +839,8 @@
         category: 'Border Radius',
         tokens: [
           { name: '--radius-none', value: '0px',   desc: 'Povinné ostré rohy pro všechny pasivní kontejnery, karty, boxy, akordeony, status badge a rámy' },
-          { name: '--radius-pill', value: '999px', desc: 'Výchozí zaoblení interaktivních tlačítek a kruhových ovládacích šipek (hranatá varianta jen na výslovné zadání)' }
+          { name: '--radius-pill', value: 'calc(var(--button-height) / 2)', desc: 'Zaoblení tlačítka při hoveru (24px, polovina výšky, aby se přechod z 0 plynule animoval). V klidu je tlačítko hranaté' },
+          { name: '--radius-circle', value: '50%', desc: 'Zaoblení čtvercových ovládacích ikon (chevrony, šipka akordeonu) při hoveru' }
         ]
       }
     ];
@@ -958,11 +952,11 @@
 
     const COLOR_ROWS = [
       [
-        { name: 'RED',    token: '--color-red',    hex: '#DF1717', textColor: '#000000', role: 'Interactive (passive)' },
+        { name: 'RED',    token: '--color-red',    hex: '#DF1717', textColor: '#000000', role: 'Interactive (outline, text, hover fill)' },
         { name: 'RED-D',  token: '--color-red-d',  hex: '#910606', textColor: '#FFFFFF', role: 'Interactive (hover tint, border)' }
       ],
       [
-        { name: 'WHITE',  token: '--color-white',  hex: '#FFFFFF', textColor: '#000000', role: 'Headers / Main button' },
+        { name: 'WHITE',  token: '--color-white',  hex: '#FFFFFF', textColor: '#000000', role: 'Headers / CTA outline' },
         { name: 'GREY-L', token: '--color-grey-l', hex: '#EBE7E0', textColor: '#000000', role: 'Passive (text)' },
         { name: 'GREY',   token: '--color-grey',   hex: '#808080', textColor: '#000000', role: 'Labels / Eyebrows' }
       ],
@@ -972,7 +966,7 @@
       ],
       [
         { name: 'BLACK',   token: '--color-black',   hex: '#121212', textColor: '#FFFFFF', role: 'Canvas / darkest background' },
-        { name: 'BLACK-D', token: '--color-black-d', hex: '#000000', textColor: '#FFFFFF', role: 'Foreground on buttons only' }
+        { name: 'BLACK-D', token: '--color-black-d', hex: '#000000', textColor: '#FFFFFF', role: 'Foreground on filled buttons only' }
       ]
     ];
 
@@ -1075,10 +1069,10 @@
         previewStyle: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h2); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
       },
       {
-        role: 'H3 · GEIST MONO EXTRALIGHT · clamp(1.75rem, 3.33vw, 4rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
+        role: 'H3 · GEIST MONO LIGHT · clamp(1.75rem, 3.33vw, 4rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
         sampleHtml: 'CHANGE THE <span class="kw-red">GAME</span>',
-        cssCopy: "font-family: var(--font-header); font-weight: 200; font-size: var(--font-size-h3); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);",
-        previewStyle: "font-family: var(--font-header); font-weight: 200; font-size: var(--font-size-h3); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
+        cssCopy: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h3); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);",
+        previewStyle: "font-family: var(--font-header); font-weight: 300; font-size: var(--font-size-h3); line-height: 1.1; letter-spacing: 0; text-transform: uppercase; color: var(--color-white);"
       },
       {
         role: 'H4 · GEIST MONO LIGHT · clamp(1.5rem, 2.5vw, 3rem) · 110% LINE · 0% TRACKING · White (--color-white) (#FFFFFF) + Red (--color-red) (#DF1717)',
@@ -1175,6 +1169,8 @@
     mountSvg(document.getElementById('demo-chrome-bl'), assetD12);
     mountSvg(document.getElementById('demo-chrome-br'), assetLogo);
 
+    mountSvg(document.getElementById('demo-icon-chevron'), assetArrowSmall);
+    mountSvg(document.getElementById('demo-icon-chevron-hover'), assetArrowSmall);
     mountSvg(document.getElementById('demo-carousel-prev'), assetArrowSmall, 'rotate(180deg)');
     mountSvg(document.getElementById('demo-carousel-next'), assetArrowSmall);
 
@@ -1282,7 +1278,7 @@
       });
     });
 
-    /* Interactive Demo Quote Carousel with Pill Dots */
+    /* Interactive Demo Quote Carousel with Diamond Dots */
     const DEMO_QUOTES = [
       '„Rozhodují jiní, ale já nesu faktickou odpovědnost.“',
       '„Všechno musím nakonec stejně rozhodnout sám.“',

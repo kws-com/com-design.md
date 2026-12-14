@@ -11,8 +11,7 @@
 
 --color-red-d: #910606;
 --color-red-d-40: rgba(145, 6, 6, 0.40);
---color-red-40: rgba(223, 23, 23, 0.40);
---color-focus: #9EC4FA;
+--color-red-15: rgba(223, 23, 23, 0.15);
 --color-red: #DF1717;
 
 /* Typography */
@@ -55,7 +54,11 @@
 
 /* Border Radius */
 --radius-none: 0px;
---radius-pill: 999px;
+--radius-pill: calc(var(--button-height) / 2);
+--radius-circle: 50%;
+
+/* Sizes of interactive controls */
+--button-height: 3rem;
 }
 
 *, *::before, *::after {
@@ -609,73 +612,103 @@ gap: var(--space-2);
 }
 
 /* ==========================================================================
-BUTTONS (PILL CONTROLS — --radius-pill)
+BUTTONS (SQUARE AT REST, PILL ON HOVER)
 ========================================================================== */
 
 .btn {
 display: inline-flex;
 align-items: center;
 justify-content: center;
+height: var(--button-height);
+padding: 0 var(--space-3);
 font-family: var(--font-header);
 font-size: var(--font-size-micro);
 font-weight: 700;
 letter-spacing: 0.04em;
 text-transform: uppercase;
-padding: var(--space-2) var(--space-3);
-border-radius: var(--radius-pill) !important;
-border: var(--border-width-thin) solid var(--color-white);
-background-color: var(--color-white);
-color: var(--color-black-d);
+border: var(--border-width-thin) solid var(--color-red);
+background-color: var(--color-red-15);
+color: var(--color-red);
 cursor: pointer;
 text-decoration: none;
 }
 
-.btn:hover {
-color: var(--color-white);
-background-color: var(--color-black);
-border-color: var(--color-white);
-text-decoration: none;
-}
-
-.btn--side {
-color: var(--color-black-d);
+.btn:hover,
+.btn.is-hover-demo {
 background-color: var(--color-red);
-border: var(--border-width-thin) solid var(--color-red);
-}
-
-.btn--side:hover {
-color: var(--color-red);
-background-color: var(--color-black);
 border-color: var(--color-red);
+color: var(--color-black-d);
+border-radius: var(--radius-pill) !important;
 text-decoration: none;
 }
 
-/* Square variant: only where explicitly specified; pill is the default */
-.btn--square {
-border-radius: var(--radius-none) !important;
+/* CTA: the one main action of a page. White outline. */
+.btn--cta {
+background-color: transparent;
+border-color: var(--color-white);
+color: var(--color-white);
+}
+.btn--cta:hover,
+.btn--cta.is-hover-demo {
+background-color: var(--color-white);
+border-color: var(--color-white);
+color: var(--color-black-d);
 }
 
-/* Toggle (square state control): off = red frame + red icon + red 40% fill; on = red fill, black-d icon */
+/* Icon control: square at rest, circle on hover (chevrons, accordion arrow) */
+.icon-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: var(--mark-size);
+height: var(--mark-size);
+padding: 0;
+flex-shrink: 0;
+border: var(--border-width-thin) solid var(--color-red);
+background-color: var(--color-red-15);
+color: var(--color-red);
+cursor: pointer;
+}
+.icon-btn:hover,
+.icon-btn.is-hover-demo {
+background-color: var(--color-red);
+color: var(--color-black-d);
+border-radius: var(--radius-circle) !important;
+}
+.icon-btn {
+font-family: var(--font-header);
+font-size: var(--font-size-micro);
+line-height: 1;
+}
+.icon-btn svg {
+width: 16px;
+height: 16px;
+display: block;
+}
+
+/* Toggle (square state control, never morphs): off = red frame + red icon + red 15% fill; on = red fill, black-d icon */
 .btn--toggle {
 width: 2.5rem;
 height: 2.5rem;
 padding: 0;
-background-color: var(--color-red-40);
+background-color: var(--color-red-15);
 border-color: var(--color-red);
 color: var(--color-red);
 }
 .btn--toggle:hover:not(.is-on):not(:disabled) {
-background-color: var(--color-red-40);
+background-color: var(--color-red-15);
 color: var(--color-red);
+border-radius: var(--radius-none) !important;
 }
 .btn--toggle.is-on,
 .btn--toggle.is-on:hover {
 background-color: var(--color-red);
 border-color: var(--color-red);
 color: var(--color-black-d);
+border-radius: var(--radius-none) !important;
 }
 
-/* Disabled: black-l fill, grey text, no visible frame, no hover */
+/* Disabled: black-l fill, grey text, no visible frame, no hover, no morph */
 .btn:disabled,
 .btn:disabled:hover,
 .btn.is-disabled,
@@ -684,6 +717,7 @@ background-color: var(--color-black-l);
 border-color: var(--color-black-l);
 color: var(--color-grey);
 cursor: not-allowed;
+border-radius: var(--radius-none) !important;
 }
 
 /* ==========================================================================
@@ -1118,18 +1152,6 @@ color: var(--color-red) !important;
 background-color: var(--color-red-d-40) !important;
 }
 
-.preview-btn-main-hover {
-background-color: var(--color-black) !important;
-border-color: var(--color-white) !important;
-color: var(--color-white) !important;
-}
-
-.preview-btn-sec-hover {
-background-color: var(--color-black) !important;
-border-color: var(--color-red) !important;
-color: var(--color-red) !important;
-}
-
 /* Canonical boxes: SBOX / VERBOX / HORBOX
    A tab (hugs its content) sits on a full-width body. Frames are grey-d. */
 .box-grid {
@@ -1451,8 +1473,23 @@ color: var(--color-red);
 .acc-arrow-ind {
 margin-left: auto;
 flex-shrink: 0;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: var(--mark-size);
+height: var(--mark-size);
+border: var(--border-width-thin) solid var(--color-red);
+background-color: var(--color-red-15);
+color: var(--color-red);
 font-family: var(--font-header);
-font-size: var(--font-size-h6);
+font-size: var(--font-size-micro);
+line-height: 1;
+}
+.acc-arrow-head:hover .acc-arrow-ind,
+.acc-arrow.is-hover-demo .acc-arrow-ind {
+background-color: var(--color-red);
+color: var(--color-black-d);
+border-radius: var(--radius-circle) !important;
 }
 .acc-arrow-head:hover,
 .acc-arrow.is-hover-demo .acc-arrow-head,
@@ -1493,26 +1530,28 @@ gap: var(--space-3);
 }
 
 .demo-arrow-btn {
-width: 28px;
-height: 28px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: var(--mark-size);
+height: var(--mark-size);
 padding: 0;
-background: transparent;
-border: none;
+border: var(--border-width-thin) solid var(--color-red);
+background-color: var(--color-red-15);
 color: var(--color-red);
 cursor: pointer;
 flex-shrink: 0;
-display: flex;
-align-items: center;
-justify-content: center;
 }
 
 .demo-arrow-btn:hover {
-color: var(--color-red-d);
+background-color: var(--color-red);
+color: var(--color-black-d);
+border-radius: var(--radius-circle) !important;
 }
 
 .demo-arrow-btn svg {
-width: 100%;
-height: 100%;
+width: 16px;
+height: 16px;
 display: block;
 }
 
@@ -1538,7 +1577,8 @@ width: 8px;
 height: 8px;
 padding: 0;
 border: none;
-border-radius: var(--radius-pill) !important;
+margin: 0 var(--space-1);
+transform: rotate(45deg);
 background-color: var(--color-grey-d);
 cursor: pointer;
 }
@@ -1548,7 +1588,6 @@ background-color: var(--color-red-d);
 }
 
 .demo-dot.is-active {
-width: 24px;
 background-color: var(--color-red);
 }
 
@@ -1877,28 +1916,4 @@ transform: translateY(8px);
 .toast.is-visible {
 opacity: 1;
 transform: translateY(0);
-}
-
-
-/* ==========================================================================
-FOCUS RING: #9EC4FA, 2px, offset 2px, always square
-========================================================================== */
-:focus-visible {
-outline: 2px solid var(--color-focus);
-outline-offset: 2px;
-}
-.btn:not(.btn--square) {
-position: relative;
-}
-/* pill buttons: outline would follow the radius, so the square ring is drawn by ::after */
-.btn:not(.btn--square):focus-visible {
-outline: none;
-}
-.btn:not(.btn--square):focus-visible::after {
-content: '' !important;
-position: absolute;
-inset: -6px;
-border: 2px solid var(--color-focus);
-border-radius: 0;
-pointer-events: none;
 }
